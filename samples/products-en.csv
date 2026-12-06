@@ -1,0 +1,13 @@
+SKU,Barcode,Name,Location,Unit,Expected,Unit cost
+CB-1KG-D,2100456000017,Coffee beans dark roast 1 kg,Shelf A,kg,12,18.90
+CB-1KG-L,2100456000024,Coffee beans light roast 1 kg,Shelf A,kg,8,17.50
+ESP-500,2100456000031,Espresso beans 500 g,Shelf A,bag,20,11.40
+FLT-4,2100456000048,Filter papers no. 4 (100),Shelf A,pack,15,2.10
+CUP-8OZ,2100456000055,Paper cup 8 oz (50),Shelf B,pack,24,4.20
+CUP-12OZ,2100456000062,Paper cup 12 oz (50),Shelf B,pack,18,4.80
+LID-8-12,2100456000079,Lid for 8–12 oz cups (100),Shelf B,pack,20,3.10
+OAT-1L,2100456000086,Oat drink barista 1 l,Cold room,l,36,1.95
+MILK-1L,2100456000093,Semi-skimmed milk 1 l,Cold room,l,24,1.05
+CRS-60,2100456000109,Frozen croissants (60),Freezer,box,4,32.00
+SYR-VAN,2100456000116,Vanilla syrup 0.7 l,Store room,bottle,6,8.40
+DET-5L,2100456000123,Dishwashing liquid 5 l,Store room,can,2,14.90

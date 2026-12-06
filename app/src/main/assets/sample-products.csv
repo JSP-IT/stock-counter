@@ -1,0 +1,23 @@
+﻿Tuotekoodi;Viivakoodi;Nimi;Sijainti;Yksikkö;Saldo;Yksikköhinta
+KAH-001;2000123000015;Kahvipavut tumma paahto 1 kg;Hylly A;kg;12;18,90
+KAH-002;2000123000022;Kahvipavut vaalea paahto 1 kg;Hylly A;kg;8;17,50
+KAH-003;2000123000039;Espressopavut 500 g;Hylly A;pss;20;11,40
+KAH-004;2000123000046;Suodatinpaperi nro 4 (100);Hylly A;pkt;15;2,10
+TEE-001;2000123000053;Vihreä tee 100 g;Hylly A;pkt;10;6,80
+TEE-002;2000123000060;Rooibos 100 g;Hylly A;pkt;6;5,90
+KUP-001;2000123000077;Kertakäyttömuki 3 dl (50);Hylly B;pkt;24;4,20
+KUP-002;2000123000084;Kertakäyttömuki 4 dl (50);Hylly B;pkt;18;4,80
+KUP-003;2000123000091;Kansi 3–4 dl mukeihin (100);Hylly B;pkt;20;3,10
+SER-001;2000123000107;Lautasliina valkoinen (250);Hylly B;pkt;12;3,60
+SER-002;2000123000114;Puulusikka (100);Hylly B;pkt;9;2,40
+SOK-001;2000123000121;Sokeripala (1000);Hylly B;rs;5;7,20
+MAI-001;2000123000138|2000999000010;Kaurajuoma barista 1 l;Kylmiö;l;36;1,95
+MAI-002;2000123000145;Maito 1,5 % 1 l;Kylmiö;l;24;1,05
+MAI-003;2000123000152;Kermavaahto 2 dl;Kylmiö;kpl;12;1,49
+LEI-001;2000123000169;Croissant pakaste (60);Pakastin;ltk;4;32,00
+LEI-002;2000123000176;Korvapuusti pakaste (40);Pakastin;ltk;3;28,50
+LEI-003;2000123000183;Kaurakeksi 1,5 kg;Varasto;ltk;2,5;19,90
+SIR-001;2000123000190;Vaniljasiirappi 0,7 l;Varasto;plo;6;8,40
+SIR-002;2000123000206;Karamellisiirappi 0,7 l;Varasto;plo;4;8,40
+PUH-001;2000123000213;Astianpesuaine 5 l;Varasto;kan;2;14,90
+PUH-002;2000123000220;Kahvinkeittimen puhdistustabletti (100);Varasto;rs;3;12,30

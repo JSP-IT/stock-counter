@@ -1,0 +1,7 @@
+Item number;EAN;Description;Bin;Qty;Supplier
+W-1001;2200789000019;Pallet wrap 500 mm;A-01-1;40;Packmax
+W-1002;2200789000026;Box 600x400x400;A-01-2;120;Packmax
+W-1003;2200789000033;Tape 48 mm;A-02-1;96;Packmax
+W-2001;2200789000040;Safety gloves size 9;B-01-1;50;Workwear Oy
+W-2002;2200789000057;Safety gloves size 10;B-01-1;35;Workwear Oy
+W-3001;2200789000064;Label roll 100x150;C-03-2;18;Labelco
