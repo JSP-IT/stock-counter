@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Stock Counter</string>
+
+    <!-- Actions -->
+    <string name="action_add">Add</string>
+    <string name="action_add_product">Add product</string>
+    <string name="action_allow_camera">Allow camera</string>
+    <string name="action_as_expected_value">As expected (%1$s)</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear_count">Clear count</string>
+    <string name="action_clear_search">Clear search</string>
+    <string name="action_complete">Mark count complete</string>
+    <string name="action_create">Create</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_delete_count">Delete count</string>
+    <string name="action_done">Done</string>
+    <string name="action_edit_count">Edit count</string>
+    <string name="action_export">Export CSV report</string>
+    <string name="action_find">Find</string>
+    <string name="action_ignore">Ignore</string>
+    <string name="action_import">Import product list (CSV)</string>
+    <string name="action_minus_one">Subtract one</string>
+    <string name="action_more">More options</string>
+    <string name="action_new_count">New count</string>
+    <string name="action_ok">OK</string>
+    <string name="action_open_settings">Open app settings</string>
+    <string name="action_plus_one">Add one</string>
+    <string name="action_remove_product">Remove product</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_reopen">Reopen count</string>
+    <string name="action_save">Save</string>
+    <string name="action_save_file">Save file</string>
+    <string name="action_scan">Scan</string>
+    <string name="action_scan_to_add">Scan products to add them</string>
+    <string name="action_torch_off">Turn light off</string>
+    <string name="action_torch_on">Turn light on</string>
+    <string name="action_try_example">Try with example data</string>
+    <string name="action_type_code">Type a code</string>
+    <string name="action_undo">Undo</string>
+
+    <!-- Sessions -->
+    <string name="sessions_empty_title">No counts yet</string>
+    <string name="sessions_empty_body">Create a count, import your product list as a CSV file and start counting. Everything stays on this phone.</string>
+    <string name="sessions_in_progress">In progress</string>
+    <string name="sessions_completed">Completed</string>
+    <string name="sessions_updated">Updated %1$s</string>
+    <string name="default_count_name">Count %1$s</string>
+    <string name="example_count_name">Example: café stock</string>
+    <plurals name="counted_of">
+        <item quantity="one">%1$d of %2$d counted</item>
+        <item quantity="other">%1$d of %2$d counted</item>
+    </plurals>
+    <plurals name="differences">
+        <item quantity="one">%1$d difference</item>
+        <item quantity="other">%1$d differences</item>
+    </plurals>
+
+    <!-- Counting -->
+    <string name="count_empty_title">No products yet</string>
+    <string name="count_empty_body">Import the product list with the expected quantities, or add products as you find them.</string>
+    <string name="count_complete_banner">This count is complete. Reopen it from the menu to make changes.</string>
+    <string name="count_no_matches">No products match the search and filters.</string>
+    <string name="search_hint">Search name, SKU or barcode</string>
+    <string name="filter_all">All</string>
+    <string name="filter_all_locations">All locations</string>
+    <string name="filter_not_counted">Not counted</string>
+    <string name="filter_differences">Differences</string>
+    <string name="status_not_counted">Not counted</string>
+    <string name="status_match">OK</string>
+    <string name="status_over">Over</string>
+    <string name="status_short">Short</string>
+    <string name="status_unexpected">Not in list</string>
+    <string name="label_counted">Counted</string>
+    <string name="label_counted_short">counted %1$s</string>
+    <string name="label_expected_short">expected %1$s</string>
+    <string name="label_expected_value">Expected: %1$s</string>
+    <string name="label_not_in_list">Not in the product list</string>
+    <string name="label_sku">SKU</string>
+    <string name="label_sku_value">SKU: %1$s</string>
+    <string name="label_barcode">Barcode</string>
+    <string name="label_barcode_value">Barcode: %1$s</string>
+    <string name="label_barcode_or_sku">Barcode or SKU</string>
+    <string name="label_location">Location</string>
+    <string name="label_location_value">Location: %1$s</string>
+    <string name="label_name">Name</string>
+    <string name="label_note">Note</string>
+    <string name="error_quantity">Enter a quantity of zero or more, with at most three decimals.</string>
+    <string name="add_product_hint">The product is added to this count only. It shows as \"not in list\" in the report.</string>
+    <string name="delete_count_title">Delete count?</string>
+    <string name="delete_count_body">\"%1$s\" and all its counts are deleted from this phone. This cannot be undone.</string>
+
+    <!-- Import -->
+    <string name="import_title">Import product list</string>
+    <string name="import_running">Reading the file…</string>
+    <plurals name="import_added">
+        <item quantity="one">%1$d product added.</item>
+        <item quantity="other">%1$d products added.</item>
+    </plurals>
+    <plurals name="import_updated">
+        <item quantity="one">%1$d product updated; its count was kept.</item>
+        <item quantity="other">%1$d products updated; their counts were kept.</item>
+    </plurals>
+    <plurals name="import_skipped">
+        <item quantity="one">%1$d line skipped:</item>
+        <item quantity="other">%1$d lines skipped:</item>
+    </plurals>
+    <string name="import_error_too_large">The file is larger than 10 MB.</string>
+    <string name="import_error_empty">The file is empty.</string>
+    <string name="import_error_quote">A quotation mark that starts on line %1$d is never closed.</string>
+    <string name="import_error_columns">No known column names were found. The first row must name the columns, for example SKU, Barcode, Name, Location and Expected.</string>
+    <string name="import_error_name_column">The file needs a Name or SKU column.</string>
+    <string name="import_error_rows">The file has more than 50 000 products.</string>
+    <string name="import_error_file">The file could not be read.</string>
+    <string name="problem_line">Line %1$d: %2$s</string>
+    <string name="problem_no_name">no name or SKU</string>
+    <string name="problem_number">not a valid number</string>
+    <string name="problem_decimals">more than three decimals</string>
+    <string name="problem_negative_cost">negative price</string>
+    <string name="problem_too_long">a value is too long</string>
+    <string name="problem_duplicate">the same product and location appear earlier in the file</string>
+
+    <!-- Scanning -->
+    <string name="scan_add_one">Add 1 for each scan</string>
+    <string name="scan_hint">Point the camera at a barcode. The product appears here.</string>
+    <string name="scan_counted">Counted: %1$s</string>
+    <string name="scan_several">Several products have the code %1$s. Choose one:</string>
+    <string name="scan_unknown">%1$s is not in the product list.</string>
+    <string name="camera_permission_body">The camera is needed to scan barcodes. Pictures are only read on this phone; nothing is saved or sent. You can also type codes.</string>
+
+    <!-- Summary and export -->
+    <string name="summary_title">Summary</string>
+    <string name="summary_progress" tools:ignore="PluralsCandidate">%1$d of %2$d counted (%3$d%%)</string>
+    <string name="summary_uncounted_as_zero">Treat products not counted as missing</string>
+    <string name="summary_uncounted_as_zero_hint">Counts them as zero, so they show as short.</string>
+    <string name="summary_value_title">Value</string>
+    <string name="summary_value_expected">Expected value</string>
+    <string name="summary_value_counted">Counted value</string>
+    <string name="summary_value_over">Over</string>
+    <string name="summary_value_short">Short</string>
+    <string name="summary_value_net">Net difference</string>
+    <string name="summary_value_hint">Calculated from the unit costs in the product list.</string>
+    <string name="summary_by_location">By location</string>
+    <string name="summary_no_location">No location</string>
+    <string name="summary_differences">Differences</string>
+    <string name="summary_no_differences">No differences so far.</string>
+    <string name="export_format">Format</string>
+    <string name="export_only_differences">Only products with differences</string>
+    <string name="export_privacy">The report is saved only where you choose. The app has no network access.</string>
+    <string name="export_saved">Report saved.</string>
+    <string name="export_failed">The report could not be saved.</string>
+    <string name="format_finnish">Finnish (semicolons, decimal comma)</string>
+    <string name="format_english">English (commas, decimal point)</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">Same as the phone</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">Same as the phone</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_csv_format">Report format</string>
+    <string name="settings_scanning">Scanning</string>
+    <string name="settings_beep">Beep when a code is read</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_privacy">Stock Counter works offline. It has no network access, needs no account and sends nothing anywhere: products and counts are stored only on this phone and leave it only in reports you save yourself.</string>
+    <string name="settings_licences">Open-source licences</string>
+</resources>

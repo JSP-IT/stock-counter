@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Inventaariolaskuri</string>
+
+    <!-- Actions -->
+    <string name="action_add">Lisää</string>
+    <string name="action_add_product">Lisää tuote</string>
+    <string name="action_allow_camera">Salli kamera</string>
+    <string name="action_as_expected_value">Kuten odotettu (%1$s)</string>
+    <string name="action_back">Takaisin</string>
+    <string name="action_cancel">Peruuta</string>
+    <string name="action_clear_count">Tyhjennä laskenta</string>
+    <string name="action_clear_search">Tyhjennä haku</string>
+    <string name="action_complete">Merkitse inventaario valmiiksi</string>
+    <string name="action_create">Luo</string>
+    <string name="action_delete">Poista</string>
+    <string name="action_delete_count">Poista inventaario</string>
+    <string name="action_done">Valmis</string>
+    <string name="action_edit_count">Muokkaa</string>
+    <string name="action_export">Vie CSV-raportti</string>
+    <string name="action_find">Hae</string>
+    <string name="action_ignore">Ohita</string>
+    <string name="action_import">Tuo tuotelista (CSV)</string>
+    <string name="action_minus_one">Vähennä yksi</string>
+    <string name="action_more">Lisää toimintoja</string>
+    <string name="action_new_count">Uusi inventaario</string>
+    <string name="action_ok">OK</string>
+    <string name="action_open_settings">Avaa sovelluksen asetukset</string>
+    <string name="action_plus_one">Lisää yksi</string>
+    <string name="action_remove_product">Poista tuote</string>
+    <string name="action_rename">Nimeä uudelleen</string>
+    <string name="action_reopen">Avaa inventaario uudelleen</string>
+    <string name="action_save">Tallenna</string>
+    <string name="action_save_file">Tallenna tiedosto</string>
+    <string name="action_scan">Skannaa</string>
+    <string name="action_scan_to_add">Skannaa tuotteita lisätäksesi ne</string>
+    <string name="action_torch_off">Sammuta valo</string>
+    <string name="action_torch_on">Sytytä valo</string>
+    <string name="action_try_example">Kokeile esimerkkiaineistolla</string>
+    <string name="action_type_code">Kirjoita koodi</string>
+    <string name="action_undo">Kumoa</string>
+
+    <!-- Sessions -->
+    <string name="sessions_empty_title">Ei vielä inventaarioita</string>
+    <string name="sessions_empty_body">Luo inventaario, tuo tuotelista CSV-tiedostona ja aloita laskenta. Kaikki tiedot pysyvät tässä puhelimessa.</string>
+    <string name="sessions_in_progress">Kesken</string>
+    <string name="sessions_completed">Valmiit</string>
+    <string name="sessions_updated">Päivitetty %1$s</string>
+    <string name="default_count_name">Inventaario %1$s</string>
+    <string name="example_count_name">Esimerkki: kahvilan varasto</string>
+    <plurals name="counted_of">
+        <item quantity="one">%1$d / %2$d laskettu</item>
+        <item quantity="other">%1$d / %2$d laskettu</item>
+    </plurals>
+    <plurals name="differences">
+        <item quantity="one">%1$d poikkeama</item>
+        <item quantity="other">%1$d poikkeamaa</item>
+    </plurals>
+
+    <!-- Counting -->
+    <string name="count_empty_title">Ei vielä tuotteita</string>
+    <string name="count_empty_body">Tuo tuotelista odotettuine määrineen tai lisää tuotteita sitä mukaa kuin löydät niitä.</string>
+    <string name="count_complete_banner">Inventaario on valmis. Avaa se uudelleen valikosta, jos haluat muuttaa sitä.</string>
+    <string name="count_no_matches">Mikään tuote ei vastaa hakua ja suodattimia.</string>
+    <string name="search_hint">Hae nimellä tai koodilla</string>
+    <string name="filter_all">Kaikki</string>
+    <string name="filter_all_locations">Kaikki sijainnit</string>
+    <string name="filter_not_counted">Laskematta</string>
+    <string name="filter_differences">Poikkeamat</string>
+    <string name="status_not_counted">Laskematta</string>
+    <string name="status_match">OK</string>
+    <string name="status_over">Ylijäämä</string>
+    <string name="status_short">Vajaus</string>
+    <string name="status_unexpected">Ei listalla</string>
+    <string name="label_counted">Laskettu</string>
+    <string name="label_counted_short">laskettu %1$s</string>
+    <string name="label_expected_short">odotettu %1$s</string>
+    <string name="label_expected_value">Odotettu: %1$s</string>
+    <string name="label_not_in_list">Ei tuotelistalla</string>
+    <string name="label_sku">Tuotekoodi</string>
+    <string name="label_sku_value">Tuotekoodi: %1$s</string>
+    <string name="label_barcode">Viivakoodi</string>
+    <string name="label_barcode_value">Viivakoodi: %1$s</string>
+    <string name="label_barcode_or_sku">Viivakoodi tai tuotekoodi</string>
+    <string name="label_location">Sijainti</string>
+    <string name="label_location_value">Sijainti: %1$s</string>
+    <string name="label_name">Nimi</string>
+    <string name="label_note">Huomautus</string>
+    <string name="error_quantity">Anna määrä, joka on nolla tai enemmän ja jossa on enintään kolme desimaalia.</string>
+    <string name="add_product_hint">Tuote lisätään vain tähän inventaarioon. Raportissa se näkyy tilalla ”ei listalla”.</string>
+    <string name="delete_count_title">Poistetaanko inventaario?</string>
+    <string name="delete_count_body">”%1$s” ja kaikki sen laskennat poistetaan tästä puhelimesta. Poistoa ei voi perua.</string>
+
+    <!-- Import -->
+    <string name="import_title">Tuo tuotelista</string>
+    <string name="import_running">Luetaan tiedostoa…</string>
+    <plurals name="import_added">
+        <item quantity="one">%1$d tuote lisätty.</item>
+        <item quantity="other">%1$d tuotetta lisätty.</item>
+    </plurals>
+    <plurals name="import_updated">
+        <item quantity="one">%1$d tuote päivitetty; sen laskenta säilyi.</item>
+        <item quantity="other">%1$d tuotetta päivitetty; niiden laskennat säilyivät.</item>
+    </plurals>
+    <plurals name="import_skipped">
+        <item quantity="one">%1$d rivi ohitettiin:</item>
+        <item quantity="other">%1$d riviä ohitettiin:</item>
+    </plurals>
+    <string name="import_error_too_large">Tiedosto on suurempi kuin 10 Mt.</string>
+    <string name="import_error_empty">Tiedosto on tyhjä.</string>
+    <string name="import_error_quote">Rivillä %1$d alkavaa lainausmerkkiä ei suljeta.</string>
+    <string name="import_error_columns">Tunnettuja sarakkeiden nimiä ei löytynyt. Ensimmäisellä rivillä pitää olla sarakkeiden nimet, esimerkiksi Tuotekoodi, Viivakoodi, Nimi, Sijainti ja Saldo.</string>
+    <string name="import_error_name_column">Tiedostossa pitää olla Nimi- tai Tuotekoodi-sarake.</string>
+    <string name="import_error_rows">Tiedostossa on yli 50 000 tuotetta.</string>
+    <string name="import_error_file">Tiedostoa ei voitu lukea.</string>
+    <string name="problem_line">Rivi %1$d: %2$s</string>
+    <string name="problem_no_name">ei nimeä eikä tuotekoodia</string>
+    <string name="problem_number">virheellinen luku</string>
+    <string name="problem_decimals">yli kolme desimaalia</string>
+    <string name="problem_negative_cost">negatiivinen hinta</string>
+    <string name="problem_too_long">arvo on liian pitkä</string>
+    <string name="problem_duplicate">sama tuote ja sijainti on jo aiemmin tiedostossa</string>
+
+    <!-- Scanning -->
+    <string name="scan_add_one">Lisää 1 jokaisesta skannauksesta</string>
+    <string name="scan_hint">Osoita kameralla viivakoodia. Tuote näkyy tässä.</string>
+    <string name="scan_counted">Laskettu: %1$s</string>
+    <string name="scan_several">Koodi %1$s on useammalla tuotteella. Valitse yksi:</string>
+    <string name="scan_unknown">%1$s ei ole tuotelistalla.</string>
+    <string name="camera_permission_body">Kameraa tarvitaan viivakoodien skannaamiseen. Kuvia luetaan vain tässä puhelimessa, eikä mitään tallenneta tai lähetetä. Voit myös kirjoittaa koodit.</string>
+
+    <!-- Summary and export -->
+    <string name="summary_title">Yhteenveto</string>
+    <string name="summary_progress">%1$d / %2$d laskettu (%3$d %%)</string>
+    <string name="summary_uncounted_as_zero">Käsittele laskemattomat puuttuvina</string>
+    <string name="summary_uncounted_as_zero_hint">Laskee ne nollaksi, jolloin ne näkyvät vajauksena.</string>
+    <string name="summary_value_title">Arvo</string>
+    <string name="summary_value_expected">Odotettu arvo</string>
+    <string name="summary_value_counted">Laskettu arvo</string>
+    <string name="summary_value_over">Ylijäämä</string>
+    <string name="summary_value_short">Vajaus</string>
+    <string name="summary_value_net">Nettoero</string>
+    <string name="summary_value_hint">Laskettu tuotelistan yksikköhinnoista.</string>
+    <string name="summary_by_location">Sijainneittain</string>
+    <string name="summary_no_location">Ei sijaintia</string>
+    <string name="summary_differences">Poikkeamat</string>
+    <string name="summary_no_differences">Ei poikkeamia tähän mennessä.</string>
+    <string name="export_format">Muoto</string>
+    <string name="export_only_differences">Vain poikkeavat tuotteet</string>
+    <string name="export_privacy">Raportti tallennetaan vain valitsemaasi paikkaan. Sovelluksella ei ole verkkoyhteyttä.</string>
+    <string name="export_saved">Raportti tallennettu.</string>
+    <string name="export_failed">Raporttia ei voitu tallentaa.</string>
+    <string name="format_finnish">Suomalainen (puolipisteet, desimaalipilkku)</string>
+    <string name="format_english">Englantilainen (pilkut, desimaalipiste)</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Asetukset</string>
+    <string name="settings_language">Kieli</string>
+    <string name="settings_language_system">Puhelimen kieli</string>
+    <string name="settings_theme">Teema</string>
+    <string name="settings_theme_system">Puhelimen mukaan</string>
+    <string name="settings_theme_light">Vaalea</string>
+    <string name="settings_theme_dark">Tumma</string>
+    <string name="settings_csv_format">Raportin muoto</string>
+    <string name="settings_scanning">Skannaus</string>
+    <string name="settings_beep">Äänimerkki, kun koodi luetaan</string>
+    <string name="settings_about">Tietoja</string>
+    <string name="settings_version">Versio %1$s</string>
+    <string name="settings_privacy">Inventaariolaskuri toimii ilman verkkoa. Sillä ei ole verkkoyhteyttä, se ei tarvitse tiliä eikä lähetä mitään minnekään: tuotteet ja laskennat tallennetaan vain tähän puhelimeen ja lähtevät siitä vain itse tallentamissasi raporteissa.</string>
+    <string name="settings_licences">Avoimen lähdekoodin lisenssit</string>
+</resources>
