@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jar binary
+*.apk binary
+# Sample files keep their Windows line endings and byte order marks, like files exported from spreadsheets.
+samples/*.csv -text
+app/src/main/assets/*.csv -text
