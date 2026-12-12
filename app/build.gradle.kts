@@ -118,6 +118,12 @@ dependencies {
     implementation(libs.zxing.cpp)
     implementation(libs.kotlinx.coroutines.android)
 
+    constraints {
+        // Guava comes in through CameraX (Media3), which asks for 33.3.1; versions before 33.7.2 have a known
+        // vulnerability (GHSA-xxph-c9ww-hj94).
+        implementation(libs.guava)
+    }
+
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 
