@@ -18,7 +18,7 @@ or count data nowhere.
 
 ![A count in progress: products with their counted and expected quantities and statuses](docs/screenshots/02-count-list.png)
 
-> **Status: v0.1.0.** First release. See the [changelog](CHANGELOG.md).
+> **Status: v0.1.1.** A security update of the first release. See the [changelog](CHANGELOG.md).
 >
 > Stock Counter does not change any other inventory system. Importing the exported report into your own
 > system is always your decision.

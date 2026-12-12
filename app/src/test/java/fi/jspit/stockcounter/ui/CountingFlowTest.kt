@@ -90,6 +90,8 @@ class CountingFlowTest {
 
     @Test
     fun `try the example, find a product and count it`() {
+        // The empty list shows once the database has answered, which on a cold start can take a moment.
+        rule.waitForText(s(R.string.sessions_empty_title))
         rule.onNodeWithText(s(R.string.sessions_empty_title)).assertIsDisplayed()
         rule.onNodeWithText(s(R.string.action_try_example)).performClick()
         rule.waitForTag("items")
