@@ -6,6 +6,16 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+
+- CI writes the resolved runtime dependencies to a `gradle.lockfile` and checks them for known vulnerabilities with
+  OSV-Scanner.
+
+### Security
+
+- Guava, which comes in through CameraX, is raised from 33.3.1 to 33.8.0 (GHSA-xxph-c9ww-hj94). The newer Guava no
+  longer brings `checker-qual` and `jsr305` into the app, so they are removed from the open-source licence notice.
+
 ## [0.1.0] - 2026-12-06
 
 ### Added
