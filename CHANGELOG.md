@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-12
+
 ### Added
 
 - CI writes the resolved runtime dependencies to a `gradle.lockfile` and checks them for known vulnerabilities with
@@ -46,5 +48,6 @@ All notable changes to this project are documented in this file. The format is b
 - Unit, database and Compose UI tests with Robolectric; CI with lint, tests, licence check and APK builds;
   release workflow that builds, signs and publishes the APK with a checksum.
 
-[Unreleased]: https://github.com/JSP-IT/stock-counter/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/JSP-IT/stock-counter/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/JSP-IT/stock-counter/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/JSP-IT/stock-counter/releases/tag/v0.1.0
