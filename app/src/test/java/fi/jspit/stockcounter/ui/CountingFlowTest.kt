@@ -23,11 +23,13 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import fi.jspit.stockcounter.AppContainer
 import fi.jspit.stockcounter.R
 import fi.jspit.stockcounter.csv.ProductImport
+import fi.jspit.stockcounter.data.EquipmentRepository
 import fi.jspit.stockcounter.data.InventoryDatabase
 import fi.jspit.stockcounter.data.InventoryRepository
 import fi.jspit.stockcounter.model.ItemStatus
 import fi.jspit.stockcounter.model.Quantity
 import fi.jspit.stockcounter.settings.AppSettings
+import fi.jspit.stockcounter.suite.testSuite
 import fi.jspit.stockcounter.ui.theme.StockCounterTheme
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -73,7 +75,7 @@ class CountingFlowTest {
         db = InventoryDatabase.open(context, null)
         repository = InventoryRepository(db)
         rule.setContent {
-            StockCounterTheme { StockCounterNav(AppContainer(repository, AppSettings(context))) }
+            StockCounterTheme { StockCounterNav(AppContainer(repository, AppSettings(context), EquipmentRepository(db), testSuite(context))) }
         }
     }
 

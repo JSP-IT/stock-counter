@@ -44,8 +44,10 @@ CI runs the same. If you change the user interface, render the screenshots with
 - **Translations:** every user-visible text is a string resource in both `values/strings.xml` (English) and
   `values-fi/strings.xml` (Finnish). Format numbers with the app's locale helpers.
 - **Accessibility:** large touch targets, content descriptions for icons, and never colour alone to show a status.
-- **Privacy:** the app must keep working offline. Do not add the internet permission, analytics, or libraries
-  that need Google Play services.
+- **Privacy:** the app must keep working offline. The network is used only by the optional "Count equipment from
+  the suite" (package `suite`), only over HTTPS to the addresses the user enters, and never by counting from CSV
+  files. Do not add analytics, crash reporting, or libraries that need Google Play services. Tokens are kept
+  encrypted with `SecureStore` and are never logged.
 - **Dependencies:** avoid new dependencies where possible. New runtime dependencies must have an MIT-compatible
   license (`./gradlew checkLicenses`); then run `./gradlew updateLicenceNotice`, commit the updated notice and
   update [docs/dependency-licenses.md](docs/dependency-licenses.md).
