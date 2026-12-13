@@ -6,6 +6,29 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
+The first release signed with the project key. Builds of v0.1.0 and v0.1.1 were signed with test keys and cannot
+be updated in place: export your counts to CSV, uninstall the old app once and install this version. Later
+versions install over it.
+
+### Added
+
+- Count equipment from JSP-IT Business Suite (optional, off until set up in Settings): sign in with the suite
+  account through the system browser (OpenID Connect authorization code flow with PKCE, in a Custom Tab) or use
+  an Equipment Checkout API token, download the items of Equipment Checkout (optionally of one location), scan
+  their QR labels or asset tags without a network, mark items found by hand, see the result (found, on loan,
+  missing, unknown codes) and send it to Equipment Checkout as an inventory record with an Idempotency-Key, with
+  a retry that never records it twice. Needs Equipment Checkout 0.5.0 or later.
+- Tokens are encrypted with AES-256-GCM using a key in the Android Keystore, never logged, and excluded from
+  backups and device transfers.
+- Database version 2 with the equipment count; counts of version 1 are kept.
+
+### Changed
+
+- The app has the internet permission, used only by the equipment counting and only over HTTPS to the addresses
+  entered. Counting from CSV files still never uses the network; the privacy texts in the app say so.
+
 ## [0.1.1] - 2026-12-12
 
 ### Added
@@ -48,6 +71,7 @@ All notable changes to this project are documented in this file. The format is b
 - Unit, database and Compose UI tests with Robolectric; CI with lint, tests, licence check and APK builds;
   release workflow that builds, signs and publishes the APK with a checksum.
 
-[Unreleased]: https://github.com/JSP-IT/stock-counter/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/JSP-IT/stock-counter/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/JSP-IT/stock-counter/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/JSP-IT/stock-counter/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/JSP-IT/stock-counter/releases/tag/v0.1.0
