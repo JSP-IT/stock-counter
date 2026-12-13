@@ -115,9 +115,14 @@ The app is not in Google Play. The release notes say how the APK is signed:
 2. Uninstall the old Stock Counter.
 3. Install v0.2.0. From then on, new versions install over it and keep your counts.
 
-The certificate SHA-256 fingerprint of each release is in its release notes, under **Signing**. Check an APK
-with `apksigner verify --print-certs stock-counter-<version>.apk`: every release from v0.2.0 on shows the same
-project certificate.
+Every release from v0.2.0 on is signed with the same project certificate, whose SHA-256 fingerprint is:
+
+```
+801d5dc191197e5f5d0902e26486e22c05ce72f097d1776a2e4f65753704b1f5
+```
+
+Check an APK with `apksigner verify --print-certs stock-counter-<version>.apk`; each release's notes also give the
+fingerprint, under **Signing**.
 
 ## Usage
 
