@@ -153,6 +153,16 @@ class ScreenshotTest {
     }
 
     @Test
+    @Config(qualifiers = "w411dp-h891dp-night-xxhdpi")
+    fun equipmentDark() {
+        val suite = equipmentCount()
+        show(dark = true, suite = suite)
+        open("equipment")
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("foundOf").fetchSemanticsNodes().isNotEmpty() }
+        capture("11-equipment-dark")
+    }
+
+    @Test
     fun equipmentResult() {
         val suite = equipmentCount()
         show(suite = suite)
