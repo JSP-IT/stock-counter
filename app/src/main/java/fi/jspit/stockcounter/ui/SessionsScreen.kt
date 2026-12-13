@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Inventory2
+import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -60,6 +61,7 @@ fun SessionsScreen(
     onCreate: (String) -> Unit,
     onCreateExample: () -> Unit,
     onSettings: () -> Unit,
+    onEquipment: (() -> Unit)? = null,
 ) {
     var creating by rememberSaveable { mutableStateOf(false) }
     Scaffold(
@@ -98,6 +100,7 @@ fun SessionsScreen(
                     OutlinedButton(onClick = onCreateExample, modifier = Modifier.fillMaxWidth().height(56.dp)) {
                         Text(stringResource(R.string.action_try_example))
                     }
+                    if (onEquipment != null) EquipmentEntry(onEquipment)
                 }
             }
             else -> LazyColumn(
@@ -107,6 +110,7 @@ fun SessionsScreen(
             ) {
                 val open = sessions.filter { it.completedAt == null }
                 val done = sessions.filter { it.completedAt != null }
+                if (onEquipment != null) item { EquipmentEntry(onEquipment) }
                 if (open.isNotEmpty()) {
                     item { SectionTitle(stringResource(R.string.sessions_in_progress)) }
                     items(open, key = { it.id }) { SessionCard(it, onOpen) }
@@ -129,6 +133,24 @@ fun SessionsScreen(
                 onCreate(it)
             },
         )
+    }
+}
+
+/** The way to "Count equipment from the suite", shown only when it has been set up. */
+@Composable
+private fun EquipmentEntry(onClick: () -> Unit) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().testTag("equipmentEntry"),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer),
+    ) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.QrCodeScanner, contentDescription = null)
+            Column(Modifier.weight(1f).padding(start = 16.dp)) {
+                Text(stringResource(R.string.equipment_entry), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.equipment_entry_body), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
     }
 }
 

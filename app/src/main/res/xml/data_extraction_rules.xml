@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Inventory data is never copied to a cloud backup. A direct transfer to a new phone, which the user starts
-     when setting the phone up, may include it. -->
+     when setting the phone up, may include it, but not the suite sign-in. -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="root" />
@@ -9,4 +9,8 @@
         <exclude domain="sharedpref" />
         <exclude domain="external" />
     </cloud-backup>
+    <!-- The suite sign-in is encrypted with a key that stays in this phone's keystore, so it is never copied. -->
+    <device-transfer>
+        <exclude domain="sharedpref" path="suite_secrets.xml" />
+    </device-transfer>
 </data-extraction-rules>

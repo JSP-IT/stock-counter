@@ -1,6 +1,7 @@
 package fi.jspit.stockcounter.data
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
@@ -116,9 +117,17 @@ interface InventoryDao {
     suspend fun touchSession(id: Long, now: Long)
 }
 
-@Database(entities = [SessionEntity::class, ItemEntity::class], version = 1, exportSchema = true)
+/** Version 2 adds the equipment count of the suite integration; the counts of version 1 are kept as they are. */
+@Database(
+    entities = [SessionEntity::class, ItemEntity::class, EquipmentCountEntity::class, EquipmentItemEntity::class, EquipmentUnknownCodeEntity::class],
+    version = 2,
+    exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
+)
 abstract class InventoryDatabase : RoomDatabase() {
     abstract fun dao(): InventoryDao
+
+    abstract fun equipmentDao(): EquipmentDao
 
     companion object {
         const val FILE_NAME = "stock-counter.db"

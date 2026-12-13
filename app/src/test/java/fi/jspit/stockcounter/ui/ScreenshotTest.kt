@@ -17,6 +17,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -29,10 +30,21 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import fi.jspit.stockcounter.AppContainer
 import fi.jspit.stockcounter.csv.ProductImport
+import fi.jspit.stockcounter.data.EquipmentRepository
 import fi.jspit.stockcounter.data.InventoryDatabase
 import fi.jspit.stockcounter.data.InventoryRepository
 import fi.jspit.stockcounter.model.Quantity
 import fi.jspit.stockcounter.settings.AppSettings
+import fi.jspit.stockcounter.suite.CHECKOUT
+import fi.jspit.stockcounter.suite.FakeTransport
+import fi.jspit.stockcounter.suite.ISSUER
+import fi.jspit.stockcounter.suite.RemoteItem
+import fi.jspit.stockcounter.suite.SignInMethod
+import fi.jspit.stockcounter.suite.SuiteConfig
+import fi.jspit.stockcounter.suite.SuiteIntegration
+import fi.jspit.stockcounter.suite.discovery
+import fi.jspit.stockcounter.suite.json
+import fi.jspit.stockcounter.suite.testSuite
 import fi.jspit.stockcounter.ui.theme.StockCounterTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -84,13 +96,79 @@ class ScreenshotTest {
         captureScreenRoboImage(File(output, "$name.png").path)
     }
 
-    private fun show(dark: Boolean = false) {
+    private fun show(dark: Boolean = false, suite: SuiteIntegration = testSuite(context)) {
         rule.setContent {
             nav = rememberNavController()
             StockCounterTheme(if (dark) fi.jspit.stockcounter.settings.ThemeMode.DARK else fi.jspit.stockcounter.settings.ThemeMode.LIGHT) {
-                StockCounterNav(AppContainer(repository, AppSettings(context)), nav)
+                StockCounterNav(AppContainer(repository, AppSettings(context), EquipmentRepository(db) { now }, suite), nav)
             }
         }
+    }
+
+    /** An equipment count from the demo register, partly scanned, with the integration set up. */
+    private fun equipmentCount(): SuiteIntegration = runBlocking {
+        // Signed in to the example suite through a fake server.
+        val transport = FakeTransport { request ->
+            if (request.url.endsWith("/token")) {
+                json(200, """{"access_token":"a","token_type":"Bearer","expires_in":300,"refresh_token":"r"}""")
+            } else {
+                json(200, discovery)
+            }
+        }
+        val suite = testSuite(context, transport)
+        suite.configure(SuiteConfig(CHECKOUT, SignInMethod.SUITE, ISSUER), null)
+        val state = Regex("state=([^&]+)").find(suite.beginSignIn())!!.groupValues[1]
+        suite.completeSignIn("code", state, null)
+        val equipment = EquipmentRepository(db) { now }
+        fun item(n: Int, tag: String, name: String, onLoan: Boolean = false): RemoteItem {
+            val id = "00000000-0000-4000-8000-0000000000%02d".format(n)
+            return RemoteItem(id, tag, name, "Storage room", onLoan, missing = false, codes = listOf("https://equipment.example.com/equipment/$id", tag))
+        }
+        val items = listOf(
+            item(1, "DEMO-CA-01", "Camera body"),
+            item(2, "DEMO-CA-02", "Camera body", onLoan = true),
+            item(3, "DEMO-LS-01", "Zoom lens 24–70 mm"),
+            item(4, "DEMO-TR-01", "Tripod"),
+            item(5, "DEMO-TR-02", "Tripod"),
+            item(6, "DEMO-TL-01", "Laser level"),
+            item(7, "DEMO-TL-02", "Laser level"),
+            item(8, "DEMO-PR-01", "Projector", onLoan = true),
+            item(9, "DEMO-MC-01", "Wireless microphone set"),
+        )
+        now -= HOUR
+        equipment.start("https://equipment.example.com", "Storage room", items)
+        now += HOUR
+        listOf("DEMO-CA-01", "DEMO-LS-01", "DEMO-TR-01", "DEMO-TR-02", "DEMO-TL-01", "DEMO-MC-01", "DEMO-TL-04").forEach { equipment.scan(it) }
+        suite
+    }
+
+    @Test
+    fun equipment() {
+        val suite = equipmentCount()
+        show(suite = suite)
+        open("equipment")
+        // The count is read from the database in the background: wait until it shows.
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("foundOf").fetchSemanticsNodes().isNotEmpty() }
+        capture("08-equipment")
+    }
+
+    @Test
+    fun equipmentResult() {
+        val suite = equipmentCount()
+        show(suite = suite)
+        open("equipment")
+        open("equipment/result")
+        capture("09-equipment-result")
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h891dp-night-xxhdpi")
+    fun equipmentResultDark() {
+        val suite = equipmentCount()
+        show(dark = true, suite = suite)
+        open("equipment")
+        open("equipment/result")
+        capture("10-equipment-result-dark")
     }
 
     private fun open(route: String) {

@@ -7,10 +7,20 @@
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
     <uses-permission android:name="android.permission.CAMERA" />
 
-    <!-- No network access at all: the app works offline and cannot send product or inventory data anywhere.
-         The line also removes the permission if a library ever asks for it. -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- The network is used only by the optional "Count equipment from the suite", after its addresses have been
+         entered, and only over HTTPS to those addresses. Counting from CSV files never uses it. The app does not
+         watch the network state; the line removes that permission if a library ever asks for it. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+
+    <!-- Lets the app find a browser for signing in to the suite on Android 11 and later. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
 
     <application
         android:name=".StockCounterApp"
@@ -30,6 +40,22 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- The browser returns here after signing in to the suite. It only accepts the app's own redirect
+             address and checks the state of the sign-in it started; it has no screen. -->
+        <activity
+            android:name=".OAuthRedirectActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="fi.jspit.stockcounter" />
             </intent-filter>
         </activity>
 

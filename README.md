@@ -13,15 +13,20 @@ quantities with the expected ones, highlights **shortages and surpluses**, and e
 as CSV** for your spreadsheet, cash register or ERP. The app is in **Finnish and English**, with light and dark
 themes.
 
-The app works **completely offline**. It has no internet permission, needs no account and sends your product
-or count data nowhere.
+The app works **offline**. Counting from CSV files needs no account and sends your product or count data
+nowhere. Organisations that use **JSP-IT Business Suite** can also, optionally, **count the equipment of
+Equipment Checkout** by their QR labels and send the result back as an inventory record; that is the only part of
+the app that uses the network, and it is off until you set it up.
 
 ![A count in progress: products with their counted and expected quantities and statuses](docs/screenshots/02-count-list.png)
 
-> **Status: v0.1.1.** A security update of the first release. See the [changelog](CHANGELOG.md).
+> **Status: v0.2.0.** Adds counting equipment from JSP-IT Business Suite, and is the first release signed with
+> the project key. **Coming from v0.1.x?** Export your counts to CSV, uninstall the old app once, then install
+> v0.2.0; see [Installation](#installation). See the [changelog](CHANGELOG.md).
 >
-> Stock Counter does not change any other inventory system. Importing the exported report into your own
-> system is always your decision.
+> Stock Counter does not change any other inventory system on its own. Importing the exported report into your
+> own system is always your decision; an equipment count is sent to Equipment Checkout only when you tap
+> **Send**.
 
 ## Contents
 
@@ -32,6 +37,7 @@ or count data nowhere.
 - [Product lists (CSV import)](#product-lists-csv-import)
 - [Discrepancy report (CSV export)](#discrepancy-report-csv-export)
 - [Supported barcode formats](#supported-barcode-formats)
+- [Counting equipment from JSP-IT Business Suite](#counting-equipment-from-jsp-it-business-suite)
 - [Sample files](#sample-files)
 - [Privacy and data](#privacy-and-data)
 - [Building from source](#building-from-source)
@@ -65,6 +71,10 @@ or count data nowhere.
   theme.
 - **Autosave**: every change is stored at once in a local database; nothing is lost if the phone rings or the
   app is closed.
+- **Equipment counts from JSP-IT Business Suite** (optional): sign in with your suite account, download the
+  items of Equipment Checkout, scan their QR labels without a network, see what was found, what is on loan and
+  what is missing, and send the result back as an inventory record. See
+  [Counting equipment from JSP-IT Business Suite](#counting-equipment-from-jsp-it-business-suite).
 
 ## Screenshots
 
@@ -75,6 +85,10 @@ or count data nowhere.
 | Scanning | Summary | Dark theme | Finnish |
 | --- | --- | --- | --- |
 | ![Scanner with the last scanned product](docs/screenshots/04-scanner.png) | ![Summary with values and differences](docs/screenshots/05-summary.png) | ![Count list in the dark theme](docs/screenshots/06-dark.png) | ![Count list in Finnish](docs/screenshots/07-finnish.png) |
+
+| Equipment count result | Equipment count result, dark |
+| --- | --- |
+| ![The result of an equipment count: found, on loan, missing and unknown codes](docs/screenshots/09-equipment-result.png) | ![The result of an equipment count in the dark theme](docs/screenshots/10-equipment-result-dark.png) |
 
 ## Installation
 
@@ -90,11 +104,20 @@ without one, codes can be typed or entered with an external scanner.
 The app is not in Google Play. The release notes say how the APK is signed:
 
 - An APK named `stock-counter-<version>.apk` is signed with the project key, and later versions install over it.
+  **v0.2.0 is the first release signed with the project key.**
 - An APK named `stock-counter-<version>-test-signed.apk` is signed with a test key made for that build only. It
-  installs normally, but a later version cannot be installed over it: **export your counts to CSV first**, then
-  uninstall the old version and install the new one. Uninstalling removes the counts stored in the app.
+  installs normally, but a later version cannot be installed over it. v0.1.0 and v0.1.1 were signed this way.
 
-The certificate SHA-256 fingerprint of each release is in its release notes.
+**Updating from v0.1.0 or v0.1.1** (once): Android cannot install v0.2.0 over a test-signed build.
+
+1. In the old app, open each count you want to keep and **export it to CSV** (Summary → Export CSV report).
+   Uninstalling removes the counts stored in the app.
+2. Uninstall the old Stock Counter.
+3. Install v0.2.0. From then on, new versions install over it and keep your counts.
+
+The certificate SHA-256 fingerprint of each release is in its release notes, under **Signing**. Check an APK
+with `apksigner verify --print-certs stock-counter-<version>.apk`: every release from v0.2.0 on shows the same
+project certificate.
 
 ## Usage
 
@@ -199,6 +222,50 @@ with a leading zero matches its EAN-13 or UPC-A, and the GTIN in a GS1 code (app
 cartons) finds the product that has that GTIN. A code can also be an SKU. Cartons with their own GTIN-14 are
 found when that code is in the product's barcode list.
 
+## Counting equipment from JSP-IT Business Suite
+
+Organisations that run [JSP-IT Business Suite](https://github.com/JSP-IT/jsp-business-suite) can count the
+equipment of its **Equipment Checkout** app with Stock Counter: walk round with the phone, scan the QR labels
+printed by Equipment Checkout, and send the result back. Items that were not found and are not on loan are then
+marked **missing** in Equipment Checkout for follow-up; the mark ends when the item is found in a later count,
+checked out or returned. This part is optional, and everything else in Stock Counter works without it.
+
+**Setting up** (once): **Settings → Set up equipment counting**.
+
+- **Equipment Checkout address**, for example `https://equipment.example.com`.
+- **Sign-in**: either your **JSP-IT Business Suite account** (enter the suite's sign-in address, the issuer, for
+  example `https://auth.example.com/realms/jsp-suite`), or an **Equipment Checkout API token** with write access,
+  for organisations that use Equipment Checkout without the suite's single sign-on.
+- Only HTTPS addresses are accepted. The entry **Count equipment from the suite** appears on the counts screen
+  once this is set up; turning it off in the same place forgets the addresses, the sign-in and the equipment
+  count on the phone.
+
+**Counting**:
+
+1. **Sign in**: the suite's sign-in page opens in the browser (a Custom Tab), and you come back to the app.
+2. **Download** the item list, optionally of one location only. The list is kept on the phone.
+3. **Scan** the QR labels. This works without a network. The QR label's address finds the item (also when the
+   label was printed under another address of the same register), and so does the asset tag, typed or from a
+   barcode. Codes that match no item are kept as **unknown codes**. Items can also be marked found by hand, for
+   example when a label is damaged.
+4. **Result**: found, on loan (not found but checked out), missing, and unknown codes.
+5. **Send to Equipment Checkout**. The count is recorded with an `Idempotency-Key`, so trying again after a
+   network error never records it twice; until it has been sent, the result is kept unchanged on the phone.
+   After sending, **Open in Equipment Checkout** shows the recorded count.
+
+**How it works with the suite**:
+
+- The app is a public OpenID Connect client of the suite (client id `stock-counter`, redirect URI
+  `fi.jspit.stockcounter:/oauth2redirect`, authorization code flow with PKCE S256, scopes
+  `openid profile email`). The suite's realm gives its access tokens the `equipment-checkout` audience, so
+  Equipment Checkout accepts them with the person's own roles. No client secret is in the app.
+- Endpoints of Equipment Checkout used: `GET /api/v1/inventory/items` (the items with the codes of their QR
+  labels, location, on-loan and missing state) and `POST /api/v1/inventory/counts` (the inventory record:
+  count time, location, found, missing, on loan and unknown codes). Equipment Checkout 0.5.0 or later is needed.
+- Errors are shown with what to do: no network (nothing is lost, try again), sign-in expired (sign in again),
+  no access, or Equipment Checkout's own message.
+- The tokens are encrypted with a key in the Android Keystore and never logged; see [SECURITY.md](SECURITY.md).
+
 ## Sample files
 
 The [`samples`](samples) folder has product lists to try the app with:
@@ -214,8 +281,12 @@ products. Print one from any barcode generator to try scanning.
 
 ## Privacy and data
 
-- **No internet**: the app does not have the internet permission, so it cannot send anything anywhere. No
-  analytics, advertising, crash reporting or accounts.
+- **Network only for the suite integration**: counting from CSV files never uses the network, and product
+  counts are never sent anywhere. The optional equipment counting connects only to the Equipment Checkout and
+  suite addresses you enter, only over HTTPS, and only when you sign in, download or send. No analytics,
+  advertising or crash reporting.
+- **Sign-in data**: the suite sign-in or the API token is stored encrypted with a key that stays in the phone's
+  keystore. It is not backed up or copied to a new phone.
 - **Camera only when scanning**: the camera permission is asked the first time you open the scanner, and
   everything else works without it. Camera images are processed in memory to read the barcode and are never
   saved.
@@ -255,10 +326,15 @@ Screenshots for this README are rendered by a test:
 app/src/main/java/fi/jspit/stockcounter/
 ├── model/       Quantity (exact, in thousandths), statuses, differences, summaries, barcode matching
 ├── csv/         CSV reading and writing, product import, discrepancy report
-├── data/        Room database (sessions and items) and the repository
+├── data/        Room database (sessions and items, equipment counts) and the repositories
 ├── settings/    Theme, CSV format, scanning options; language through Android's per-app language
-└── ui/          Compose screens: counts, count list and sheet, scanner, summary, settings; navigation
+├── suite/       JSP-IT Business Suite: OpenID Connect with PKCE, encrypted token store, Equipment Checkout API
+└── ui/          Compose screens: counts, count list and sheet, scanner, summary, settings, equipment; navigation
 ```
+
+- **Suite integration** without extra libraries: the sign-in is a small OpenID Connect client (discovery,
+  PKCE, code exchange, refresh) over `HttpURLConnection`, the browser is opened as a Custom Tab through the
+  standard intent extra, and secrets are encrypted with AES-GCM using a key in the Android Keystore.
 
 - **Quantities** are whole thousandths (`Long`), never floating point, so 0.1 + 0.2 is exactly 0.3. Values are
   calculated in cents.
@@ -268,8 +344,9 @@ app/src/main/java/fi/jspit/stockcounter/
   scans are never lost.
 - **CameraX** delivers frames to **zxing-cpp** on a background thread; repeated reads of the same code are
   ignored for a moment so one scan adds one.
-- **Tests**: model, CSV and repository tests, and Compose UI tests of the counting workflows, run on the JVM
-  with Robolectric.
+- **Tests**: model, CSV and repository tests, the database migration, the sign-in and API client against a fake
+  server, and Compose UI tests of the counting workflows and the equipment count, run on the JVM with
+  Robolectric.
 
 The libraries and their licences are listed in [docs/dependency-licenses.md](docs/dependency-licenses.md) and
 in the app under **Settings → Open-source licences**.

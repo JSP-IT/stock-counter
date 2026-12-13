@@ -33,6 +33,9 @@ import fi.jspit.stockcounter.csv.Csv
 import fi.jspit.stockcounter.csv.ExportOptions
 import fi.jspit.stockcounter.csv.ImportException
 import fi.jspit.stockcounter.csv.ReportExport
+import fi.jspit.stockcounter.data.EquipmentScan
+import fi.jspit.stockcounter.openInBrowser
+import fi.jspit.stockcounter.suite.SignInMethod
 import kotlinx.coroutines.launch
 import java.io.ByteArrayOutputStream
 import java.io.IOException
@@ -46,6 +49,7 @@ fun StockCounterNav(container: AppContainer, navController: NavHostController = 
         composable("sessions") {
             val vm = viewModel { SessionsViewModel(container.repository) }
             val sessions by vm.sessions.collectAsStateWithLifecycle()
+            val suite by container.suite.state.collectAsStateWithLifecycle()
             val context = LocalContext.current
             val exampleName = stringResource(R.string.example_count_name)
             SessionsScreen(
@@ -57,6 +61,8 @@ fun StockCounterNav(container: AppContainer, navController: NavHostController = 
                     vm.createExample(exampleName, csv) { navController.navigate("session/$it") }
                 },
                 onSettings = { navController.navigate("settings") },
+                // Shown only when the integration has been set up in the settings.
+                onEquipment = if (suite.config != null) ({ navController.navigate(EQUIPMENT) }) else null,
             )
         }
         composable(SESSION, arguments = listOf(navArgument("id") { type = NavType.LongType })) { entry ->
@@ -216,17 +222,141 @@ fun StockCounterNav(container: AppContainer, navController: NavHostController = 
             val version = remember {
                 runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty()
             }
+            val suite by container.suite.state.collectAsStateWithLifecycle()
             SettingsScreen(
                 preferences = preferences,
                 language = container.settings.language,
                 version = version,
+                suiteConfigured = suite.config != null,
                 onBack = { navController.popBackStack() },
                 onLanguage = container.settings::setLanguage,
                 onChange = container.settings::update,
+                onSuite = { navController.navigate(EQUIPMENT_SETUP) },
             )
         }
+        equipmentRoutes(container, navController)
     }
 }
+
+private const val EQUIPMENT = "equipment"
+private const val EQUIPMENT_SETUP = "equipment/setup"
+private const val EQUIPMENT_SCAN = "equipment/scan"
+private const val EQUIPMENT_RESULT = "equipment/result"
+
+/** "Count equipment from the suite": the count, its setup, scanning and the result. One view model for the count. */
+private fun androidx.navigation.NavGraphBuilder.equipmentRoutes(container: AppContainer, navController: NavHostController) {
+    composable(EQUIPMENT) { entry ->
+        val vm = equipmentViewModel(container, entry)
+        val suite by vm.suiteState.collectAsStateWithLifecycle()
+        val loaded by vm.count.collectAsStateWithLifecycle()
+        val work by vm.work.collectAsStateWithLifecycle()
+        val problem by vm.problem.collectAsStateWithLifecycle()
+        val context = LocalContext.current
+        EquipmentScreen(
+            suite = suite,
+            loaded = loaded,
+            work = work,
+            problem = problem,
+            actions = EquipmentActions(
+                onBack = { navController.popBackStack() },
+                onSetup = { navController.navigate(EQUIPMENT_SETUP) },
+                onSignIn = { vm.signIn { url -> openInBrowser(context, url) } },
+                onDownload = vm::download,
+                onScan = { navController.navigate(EQUIPMENT_SCAN) },
+                onResult = { navController.navigate(EQUIPMENT_RESULT) },
+                onSetFound = vm::setFound,
+                onDiscard = vm::discard,
+                onDismissProblem = vm::dismissProblem,
+            ),
+        )
+    }
+    composable(EQUIPMENT_SETUP) {
+        val suite by container.suite.state.collectAsStateWithLifecycle()
+        val scope = rememberCoroutineScope()
+        val config = suite.config
+        EquipmentSetupScreen(
+            config = config,
+            hasToken = suite.signedIn && config?.method == SignInMethod.API_TOKEN,
+            onBack = { navController.popBackStack() },
+            onSave = { newConfig, token ->
+                container.suite.configure(newConfig, token)
+                // After the first setup the count opens; after a change the previous screen shows again.
+                if (!navController.popBackStack(EQUIPMENT, inclusive = false)) {
+                    navController.navigate(EQUIPMENT) { popUpTo(EQUIPMENT_SETUP) { inclusive = true } }
+                }
+            },
+            onRemove = {
+                container.suite.remove()
+                scope.launch {
+                    container.equipment.discard()
+                    navController.popBackStack("sessions", inclusive = false)
+                }
+            },
+            signedIn = suite.signedIn,
+            onSignOut = container.suite::signOut,
+        )
+    }
+    composable(EQUIPMENT_SCAN) { entry ->
+        val parent = remember(entry) { navController.getBackStackEntry(EQUIPMENT) }
+        val vm = equipmentViewModel(container, parent)
+        val loaded by vm.count.collectAsStateWithLifecycle()
+        val scan by vm.scan.collectAsStateWithLifecycle()
+        val preferences by container.settings.preferences.collectAsStateWithLifecycle()
+        val haptics = LocalHapticFeedback.current
+        val tone = remember { runCatching { ToneGenerator(AudioManager.STREAM_NOTIFICATION, 70) }.getOrNull() }
+        DisposableEffect(Unit) { onDispose { tone?.release() } }
+        EquipmentScanScreen(
+            count = loaded?.count,
+            scan = scan,
+            actions = EquipmentScanActions(
+                onBack = {
+                    vm.clearScan()
+                    navController.popBackStack()
+                },
+                onCode = { code ->
+                    vm.onCode(code) { result ->
+                        val known = result is EquipmentScan.Found
+                        haptics.performHapticFeedback(if (known) HapticFeedbackType.Confirm else HapticFeedbackType.Reject)
+                        if (preferences.beep) tone?.startTone(if (known) ToneGenerator.TONE_PROP_BEEP else ToneGenerator.TONE_PROP_NACK, 120)
+                    }
+                },
+                onRemoveUnknown = { vm.removeUnknown(it); vm.clearScan() },
+                onDone = { navController.navigate(EQUIPMENT_RESULT) { popUpTo(EQUIPMENT) } },
+            ),
+        )
+    }
+    composable(EQUIPMENT_RESULT) { entry ->
+        val parent = remember(entry) { navController.getBackStackEntry(EQUIPMENT) }
+        val vm = equipmentViewModel(container, parent)
+        val suite by vm.suiteState.collectAsStateWithLifecycle()
+        val loaded by vm.count.collectAsStateWithLifecycle()
+        val work by vm.work.collectAsStateWithLifecycle()
+        val problem by vm.problem.collectAsStateWithLifecycle()
+        val context = LocalContext.current
+        EquipmentResultScreen(
+            count = loaded?.count,
+            method = suite.config?.method ?: SignInMethod.SUITE,
+            work = work,
+            problem = problem,
+            actions = EquipmentResultActions(
+                onBack = { navController.popBackStack() },
+                onSend = vm::send,
+                onSignIn = { vm.signIn { url -> openInBrowser(context, url) } },
+                onOpen = { openInBrowser(context, it) },
+                onFinish = {
+                    vm.discard()
+                    navController.popBackStack(EQUIPMENT, inclusive = false)
+                },
+                onRemoveUnknown = vm::removeUnknown,
+                onDismissProblem = vm::dismissProblem,
+            ),
+        )
+    }
+}
+
+@Composable
+private fun equipmentViewModel(container: AppContainer, owner: ViewModelStoreOwner): EquipmentViewModel =
+    viewModel(viewModelStoreOwner = owner, key = "equipment") { EquipmentViewModel(container.equipment, container.suite) }
 
 @Composable
 private fun sessionViewModel(container: AppContainer, owner: ViewModelStoreOwner, id: Long): SessionViewModel =
