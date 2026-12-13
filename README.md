@@ -86,9 +86,9 @@ the app that uses the network, and it is off until you set it up.
 | --- | --- | --- | --- |
 | ![Scanner with the last scanned product](docs/screenshots/04-scanner.png) | ![Summary with values and differences](docs/screenshots/05-summary.png) | ![Count list in the dark theme](docs/screenshots/06-dark.png) | ![Count list in Finnish](docs/screenshots/07-finnish.png) |
 
-| Equipment count result | Equipment count result, dark |
-| --- | --- |
-| ![The result of an equipment count: found, on loan, missing and unknown codes](docs/screenshots/09-equipment-result.png) | ![The result of an equipment count in the dark theme](docs/screenshots/10-equipment-result-dark.png) |
+| Equipment count | Equipment count, dark | Equipment count result | Equipment count result, dark |
+| --- | --- | --- | --- |
+| ![An equipment count in progress: 6 of 9 items found, each item marked found, on loan or not found yet](docs/screenshots/08-equipment.png) | ![An equipment count in progress in the dark theme](docs/screenshots/11-equipment-dark.png) | ![The result of an equipment count: found, on loan, missing and unknown codes](docs/screenshots/09-equipment-result.png) | ![The result of an equipment count in the dark theme](docs/screenshots/10-equipment-result-dark.png) |
 
 ## Installation
 

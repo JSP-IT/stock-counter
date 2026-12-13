@@ -206,6 +206,8 @@ class CountingFlowTest {
     @Config(qualifiers = "fi-h891dp")
     fun `the interface is in Finnish when the phone is`() {
         rule.onNodeWithText("Inventaariolaskuri").assertIsDisplayed()
+        // The empty list shows once the database has answered.
+        rule.waitForText("Kokeile esimerkkiaineistolla")
         rule.onNodeWithText("Kokeile esimerkkiaineistolla").assertIsDisplayed()
     }
 
