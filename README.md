@@ -279,7 +279,8 @@ The [`samples`](samples) folder has product lists to try the app with:
 
 - [`products-fi.csv`](samples/products-fi.csv): a small café shop in Finnish format (22 products, 5 locations,
   unit costs, one product with a carton code). The same list is behind **Try with example data**.
-- [`products-en.csv`](samples/products-en.csv): the same kind of list in English format (12 products).
+- [`products-en.csv`](samples/products-en.csv): the same list in English format (the same 22 products, codes,
+  quantities and prices, with English names).
 - [`warehouse-fi-format.csv`](samples/warehouse-fi-format.csv): a warehouse export with different column names
   (`Item number`, `EAN`, `Description`, `Bin`, `Qty`) and an extra column that is ignored.
 
@@ -321,7 +322,8 @@ To sign a release build, set `STOCK_COUNTER_KEYSTORE` (path to the keystore), `S
 `STOCK_COUNTER_KEY_ALIAS` and `STOCK_COUNTER_KEY_PASSWORD`. The release workflow does this from repository
 secrets, or signs with a throwaway test key when there are none.
 
-Screenshots for this README are rendered by a test:
+Screenshots for this README are rendered by a test, together with their Finnish versions in `docs/screenshots/fi`
+(same file names, same data in Finnish):
 
 ```bash
 ./gradlew testDebugUnitTest -Pscreenshots --tests "*ScreenshotTest*"

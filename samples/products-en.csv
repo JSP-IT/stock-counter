@@ -1,13 +1,23 @@
 SKU,Barcode,Name,Location,Unit,Expected,Unit cost
-CB-1KG-D,2100456000017,Coffee beans dark roast 1 kg,Shelf A,kg,12,18.90
-CB-1KG-L,2100456000024,Coffee beans light roast 1 kg,Shelf A,kg,8,17.50
-ESP-500,2100456000031,Espresso beans 500 g,Shelf A,bag,20,11.40
-FLT-4,2100456000048,Filter papers no. 4 (100),Shelf A,pack,15,2.10
-CUP-8OZ,2100456000055,Paper cup 8 oz (50),Shelf B,pack,24,4.20
-CUP-12OZ,2100456000062,Paper cup 12 oz (50),Shelf B,pack,18,4.80
-LID-8-12,2100456000079,Lid for 8–12 oz cups (100),Shelf B,pack,20,3.10
-OAT-1L,2100456000086,Oat drink barista 1 l,Cold room,l,36,1.95
-MILK-1L,2100456000093,Semi-skimmed milk 1 l,Cold room,l,24,1.05
-CRS-60,2100456000109,Frozen croissants (60),Freezer,box,4,32.00
-SYR-VAN,2100456000116,Vanilla syrup 0.7 l,Store room,bottle,6,8.40
-DET-5L,2100456000123,Dishwashing liquid 5 l,Store room,can,2,14.90
+KAH-001,2000123000015,Coffee beans dark roast 1 kg,Shelf A,kg,12,18.90
+KAH-002,2000123000022,Coffee beans light roast 1 kg,Shelf A,kg,8,17.50
+KAH-003,2000123000039,Espresso beans 500 g,Shelf A,bag,20,11.40
+KAH-004,2000123000046,Filter papers no. 4 (100),Shelf A,pack,15,2.10
+TEE-001,2000123000053,Green tea 100 g,Shelf A,pack,10,6.80
+TEE-002,2000123000060,Rooibos 100 g,Shelf A,pack,6,5.90
+KUP-001,2000123000077,Paper cup 3 dl (50),Shelf B,pack,24,4.20
+KUP-002,2000123000084,Paper cup 4 dl (50),Shelf B,pack,18,4.80
+KUP-003,2000123000091,Lid for 3–4 dl cups (100),Shelf B,pack,20,3.10
+SER-001,2000123000107,White napkins (250),Shelf B,pack,12,3.60
+SER-002,2000123000114,Wooden spoons (100),Shelf B,pack,9,2.40
+SOK-001,2000123000121,Sugar cubes (1000),Shelf B,box,5,7.20
+MAI-001,2000123000138|2000999000010,Oat drink barista 1 l,Cold room,l,36,1.95
+MAI-002,2000123000145,Milk 1.5 % 1 l,Cold room,l,24,1.05
+MAI-003,2000123000152,Whipping cream 2 dl,Cold room,pcs,12,1.49
+LEI-001,2000123000169,Frozen croissants (60),Freezer,box,4,32.00
+LEI-002,2000123000176,Frozen cinnamon buns (40),Freezer,box,3,28.50
+LEI-003,2000123000183,Oat cookies 1.5 kg,Store room,box,2.5,19.90
+SIR-001,2000123000190,Vanilla syrup 0.7 l,Store room,bottle,6,8.40
+SIR-002,2000123000206,Caramel syrup 0.7 l,Store room,bottle,4,8.40
+PUH-001,2000123000213,Dishwashing liquid 5 l,Store room,can,2,14.90
+PUH-002,2000123000220,Coffee machine cleaning tablets (100),Store room,box,3,12.30
