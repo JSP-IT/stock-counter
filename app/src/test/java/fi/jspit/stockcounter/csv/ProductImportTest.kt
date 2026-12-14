@@ -99,8 +99,12 @@ class ProductImportTest {
         assertEquals(Quantity(2_500), fi.products.single { it.sku == "LEI-003" }.expected)
         assertEquals(2, fi.products.single { it.sku == "MAI-001" }.barcodes.size)
         val en = ProductImport.parse(File(samples, "products-en.csv").readBytes())
-        assertEquals(12, en.products.size)
+        assertEquals(22, en.products.size)
+        assertEquals(emptyList<ImportProblem>(), en.problems)
         assertEquals(1890L, en.products.first().unitCostCents)
+        // The English list is the Finnish one translated: same rows, codes, quantities and prices.
+        assertEquals(fi.products.map { it.sku to it.barcodes }, en.products.map { it.sku to it.barcodes })
+        assertEquals(fi.products.map { it.expected to it.unitCostCents }, en.products.map { it.expected to it.unitCostCents })
         val warehouse = ProductImport.parse(File(samples, "warehouse-fi-format.csv").readBytes())
         assertEquals(6, warehouse.products.size)
         assertEquals(setOf(Column.SKU, Column.BARCODE, Column.NAME, Column.LOCATION, Column.EXPECTED), warehouse.columns)

@@ -207,19 +207,8 @@ class ScreenshotTest {
         rule.waitForIdle()
     }
 
-    /**
-     * The sample product list: samples/products-en.csv, or for the Finnish set the same twelve products from
-     * samples/products-fi.csv (same names translated, units, quantities and prices; the Finnish file has more rows).
-     */
-    private fun sampleProducts(fi: Boolean): ByteArray {
-        if (!fi) return File("../samples/products-en.csv").readBytes()
-        val lines = File("../samples/products-fi.csv").readText().lines()
-        val wanted = FINNISH_SKU.values.toSet()
-        return (listOf(lines.first()) + lines.drop(1).filter { it.substringBefore(';') in wanted }).joinToString("\n").toByteArray()
-    }
-
-    /** The SKU of an English sample product, or of the same product in the Finnish sample list. */
-    private fun sku(english: String, fi: Boolean) = if (fi) FINNISH_SKU.getValue(english) else english
+    /** The sample product list, samples/products-en.csv or its Finnish twin samples/products-fi.csv (same rows and codes). */
+    private fun sampleProducts(fi: Boolean): ByteArray = File(if (fi) "../samples/products-fi.csv" else "../samples/products-en.csv").readBytes()
 
     /** A count with the sample list, partly counted, with a few differences. */
     private fun sampleCount(fi: Boolean): Long = runBlocking {
@@ -235,10 +224,10 @@ class ScreenshotTest {
         repository.importProducts(id, ProductImport.parse(bytes))
         val items = repository.itemsNow(id)
         val counted = mapOf(
-            sku("CB-1KG-D", fi) to Quantity.of(12),
-            sku("CB-1KG-L", fi) to Quantity.of(7),
-            sku("ESP-500", fi) to Quantity.of(20),
-            sku("FLT-4", fi) to Quantity.of(17),
+            "KAH-001" to Quantity.of(12),
+            "KAH-002" to Quantity.of(7),
+            "KAH-003" to Quantity.of(20),
+            "KAH-004" to Quantity.of(17),
         )
         items.forEach { item -> counted[item.sku]?.let { repository.setCounted(item.id, it) } }
         items.drop(6).take(3).forEach { repository.setCounted(it.id, it.expected) }
@@ -285,7 +274,7 @@ class ScreenshotTest {
     private fun scanner(fi: Boolean) {
         val id = sampleCount(fi)
         val items = runBlocking { repository.itemsNow(id) }
-        val espresso = items.first { it.sku == sku("ESP-500", fi) }
+        val espresso = items.first { it.sku == "KAH-003" }
         rule.setContent {
             StockCounterTheme(ThemeMode.LIGHT) {
                 ScannerScreen(
@@ -360,22 +349,6 @@ class ScreenshotTest {
     private companion object {
         const val HOUR = 3_600_000L
         const val DAY = 24 * HOUR
-
-        /** English sample SKUs and the same products in samples/products-fi.csv. */
-        val FINNISH_SKU = mapOf(
-            "CB-1KG-D" to "KAH-001",
-            "CB-1KG-L" to "KAH-002",
-            "ESP-500" to "KAH-003",
-            "FLT-4" to "KAH-004",
-            "CUP-8OZ" to "KUP-001",
-            "CUP-12OZ" to "KUP-002",
-            "LID-8-12" to "KUP-003",
-            "OAT-1L" to "MAI-001",
-            "MILK-1L" to "MAI-002",
-            "CRS-60" to "LEI-001",
-            "SYR-VAN" to "SIR-001",
-            "DET-5L" to "PUH-001",
-        )
     }
 }
 
