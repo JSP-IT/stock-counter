@@ -31,7 +31,8 @@ The debug and release builds have the same application id, so uninstall one befo
 
 CI runs the same. If you change the user interface, render the screenshots with
 `./gradlew testDebugUnitTest -Pscreenshots --tests "*ScreenshotTest*"` and include the updated images in
-`docs/screenshots`.
+`docs/screenshots`. The same run renders the Finnish versions, with the same data in Finnish, into
+`docs/screenshots/fi` under the same file names.
 
 ## Guidelines
 

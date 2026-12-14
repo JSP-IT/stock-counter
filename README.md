@@ -321,7 +321,8 @@ To sign a release build, set `STOCK_COUNTER_KEYSTORE` (path to the keystore), `S
 `STOCK_COUNTER_KEY_ALIAS` and `STOCK_COUNTER_KEY_PASSWORD`. The release workflow does this from repository
 secrets, or signs with a throwaway test key when there are none.
 
-Screenshots for this README are rendered by a test:
+Screenshots for this README are rendered by a test, together with their Finnish versions in `docs/screenshots/fi`
+(same file names, same data in Finnish):
 
 ```bash
 ./gradlew testDebugUnitTest -Pscreenshots --tests "*ScreenshotTest*"
