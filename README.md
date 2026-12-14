@@ -6,6 +6,8 @@
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
 
+> **Part of [JSP-IT Business Suite](https://github.com/JSP-IT/jsp-business-suite)**: JSP-IT business apps as one self-hosted suite, with single sign-on, a shared dashboard and one Docker Compose setup. People install Stock Counter from the suite dashboard's download page, and it also works on its own, as described below.
+
 An Android app for **stock counts** in small shops, warehouses and storerooms. Import your product list from
 a **CSV file**, **scan barcodes** with the phone camera or type them in, and count with big buttons. Every
 change is saved at once on the phone, so you can stop and continue later. The app compares the counted
