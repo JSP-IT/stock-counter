@@ -1,7 +1,7 @@
 # Instructions for developers and AI agents
 
 Stock Counter is an Android app (Kotlin, Jetpack Compose, Room) for stock counts from CSV product lists, with an
-optional equipment count for Equipment Checkout. It is one of the JSP-IT Business Suite apps.
+optional equipment count for Equipment Checkout. It is one of the Business Suite apps.
 
 ## Build and test
 

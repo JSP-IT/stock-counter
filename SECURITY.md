@@ -20,7 +20,7 @@ We aim to acknowledge reports within 5 business days and will agree on a fix and
 
 Stock Counter is an offline-first, single-user Android app. Of particular interest: formula injection through
 CSV exports, crashes or resource exhaustion caused by an imported CSV file or a scanned code, data readable by
-other apps, data leaving the device, the sign-in to JSP-IT Business Suite (redirect handling, PKCE, token storage)
+other apps, data leaving the device, the sign-in to Business Suite (redirect handling, PKCE, token storage)
 and the app using permissions it should not need.
 
 ## How the app protects your data

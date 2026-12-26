@@ -166,9 +166,9 @@
     <string name="settings_beep">Äänimerkki, kun koodi luetaan</string>
     <string name="settings_about">Tietoja</string>
     <string name="settings_version">Versio %1$s</string>
-    <string name="settings_privacy">Inventaariolaskuri toimii ilman verkkoa eikä tarvitse tiliä. Tuotteet ja laskennat tallennetaan vain tähän puhelimeen ja lähtevät siitä vain itse tallentamissasi raporteissa. Verkkoa käytetään vain, jos otat käyttöön välineiden laskennan JSP-IT Business Suitesta, ja silloinkin vain antamiisi osoitteisiin.</string>
+    <string name="settings_privacy">Inventaariolaskuri toimii ilman verkkoa eikä tarvitse tiliä. Tuotteet ja laskennat tallennetaan vain tähän puhelimeen ja lähtevät siitä vain itse tallentamissasi raporteissa. Verkkoa käytetään vain, jos otat käyttöön välineiden laskennan Business Suitesta, ja silloinkin vain antamiisi osoitteisiin.</string>
     <string name="settings_licences">Avoimen lähdekoodin lisenssit</string>
-    <string name="settings_suite">JSP-IT Business Suite</string>
+    <string name="settings_suite">Business Suite</string>
     <string name="settings_suite_body">Laske Lainausrekisterin välineet skannaamalla niiden QR-tarrat ja lähetä tulos takaisin sinne. Valinnainen: kaikki muu toimii ilman sitä.</string>
     <string name="settings_suite_set_up">Ota välineiden laskenta käyttöön</string>
     <string name="settings_suite_change">Välineiden laskennan asetukset</string>
@@ -183,7 +183,7 @@
     <string name="equipment_setup_checkout_hint">Esimerkiksi https://equipment.example.com</string>
     <string name="equipment_setup_address_error">Anna osoite, joka alkaa https://.</string>
     <string name="equipment_setup_method">Kirjautuminen</string>
-    <string name="equipment_setup_method_suite">Oma JSP-IT Business Suite -tunnukseni</string>
+    <string name="equipment_setup_method_suite">Oma Business Suite -tunnukseni</string>
     <string name="equipment_setup_method_token">Lainausrekisterin API-tunniste</string>
     <string name="equipment_setup_issuer">Suiten kirjautumisosoite</string>
     <string name="equipment_setup_issuer_hint">Issuer-osoite, esimerkiksi https://auth.example.com/realms/jsp-suite</string>
@@ -197,7 +197,7 @@
     <string name="equipment_setup_remove_body">Osoitteet, kirjautuminen ja tämän puhelimen välinelaskenta unohdetaan. Lainausrekisteriin kirjatut laskennat säilyvät siellä.</string>
     <string name="equipment_sign_in">Kirjaudu</string>
     <string name="equipment_sign_out">Kirjaudu ulos</string>
-    <string name="equipment_sign_in_body">Kirjaudu JSP-IT Business Suite -tunnuksellasi ladataksesi välineluettelon ja lähettääksesi tuloksen. Kirjautuminen avautuu selaimeen.</string>
+    <string name="equipment_sign_in_body">Kirjaudu Business Suite -tunnuksellasi ladataksesi välineluettelon ja lähettääksesi tuloksen. Kirjautuminen avautuu selaimeen.</string>
     <string name="equipment_download_title">Lataa välineluettelo</string>
     <string name="equipment_download_body">Välineet tallennetaan tähän puhelimeen, joten voit laskea ilman verkkoa.</string>
     <string name="equipment_location_label">Sijainti (valinnainen)</string>

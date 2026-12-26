@@ -6,7 +6,7 @@
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
 
-> **Part of [JSP-IT Business Suite](https://github.com/JSP-IT/jsp-business-suite)**: JSP-IT business apps as one self-hosted suite, with single sign-on, a shared dashboard and one Docker Compose setup. People install Stock Counter from the suite dashboard's download page, and it also works on its own, as described below.
+> **Part of [Business Suite](https://github.com/JSP-IT/jsp-business-suite)**: JSP-IT business apps as one self-hosted suite, with single sign-on, a shared dashboard and one Docker Compose setup. People install Stock Counter from the suite dashboard's download page, and it also works on its own, as described below.
 
 An Android app for **stock counts** in small shops, warehouses and storerooms. Import your product list from
 a **CSV file**, **scan barcodes** with the phone camera or type them in, and count with big buttons. Every
@@ -16,15 +16,15 @@ as CSV** for your spreadsheet, cash register or ERP. The app is in **Finnish and
 themes.
 
 The app works **offline**. Counting from CSV files needs no account and sends your product or count data
-nowhere. Organisations that use **JSP-IT Business Suite** can also, optionally, **count the equipment of
+nowhere. Organisations that use **Business Suite** can also, optionally, **count the equipment of
 Equipment Checkout** by their QR labels and send the result back as an inventory record; that is the only part of
 the app that uses the network, and it is off until you set it up.
 
 ![A count in progress: products with their counted and expected quantities and statuses](docs/screenshots/02-count-list.png)
 
-> **Status: v0.2.0.** Adds counting equipment from JSP-IT Business Suite, and is the first release signed with
-> the project key. **Coming from v0.1.x?** Export your counts to CSV, uninstall the old app once, then install
-> v0.2.0; see [Installation](#installation). See the [changelog](CHANGELOG.md).
+> **Status: v0.2.1.** An equipment count is only sent to the address it was counted from. Version 0.2.0 added
+> counting equipment from Business Suite. **Coming from v0.1.x?** Export your counts to CSV, uninstall the
+> old app once, then install this version; see [Installation](#installation). See the [changelog](CHANGELOG.md).
 >
 > Stock Counter does not change any other inventory system on its own. Importing the exported report into your
 > own system is always your decision; an equipment count is sent to Equipment Checkout only when you tap
@@ -41,7 +41,7 @@ the app that uses the network, and it is off until you set it up.
 - [Product lists (CSV import)](#product-lists-csv-import)
 - [Discrepancy report (CSV export)](#discrepancy-report-csv-export)
 - [Supported barcode formats](#supported-barcode-formats)
-- [Counting equipment from JSP-IT Business Suite](#counting-equipment-from-jsp-it-business-suite)
+- [Counting equipment from Business Suite](#counting-equipment-from-business-suite)
 - [Sample files](#sample-files)
 - [Privacy and data](#privacy-and-data)
 - [Building from source](#building-from-source)
@@ -75,10 +75,10 @@ the app that uses the network, and it is off until you set it up.
   theme.
 - **Autosave**: every change is stored at once in a local database; nothing is lost if the phone rings or the
   app is closed.
-- **Equipment counts from JSP-IT Business Suite** (optional): sign in with your suite account, download the
+- **Equipment counts from Business Suite** (optional): sign in with your suite account, download the
   items of Equipment Checkout, scan their QR labels without a network, see what was found, what is on loan and
   what is missing, and send the result back as an inventory record. See
-  [Counting equipment from JSP-IT Business Suite](#counting-equipment-from-jsp-it-business-suite).
+  [Counting equipment from Business Suite](#counting-equipment-from-business-suite).
 
 ## Screenshots
 
@@ -117,7 +117,7 @@ The app is not in Google Play. The release notes say how the APK is signed:
 1. In the old app, open each count you want to keep and **export it to CSV** (Summary → Export CSV report).
    Uninstalling removes the counts stored in the app.
 2. Uninstall the old Stock Counter.
-3. Install v0.2.0. From then on, new versions install over it and keep your counts.
+3. Install the latest version. From then on, new versions install over it and keep your counts.
 
 Every release from v0.2.0 on is signed with the same project certificate, whose SHA-256 fingerprint is:
 
@@ -155,7 +155,7 @@ Tips:
 
 ## Operating Modes and Deployment Options
 
-Stock Counter works on its own on one phone, without JSP-IT Business Suite, an account or a server. That is the
+Stock Counter works on its own on one phone, without Business Suite, an account or a server. That is the
 default. Counting the suite's equipment is an extra that you turn on yourself.
 
 | Mode | Support | In this app |
@@ -185,7 +185,7 @@ default. Counting the suite's equipment is an extra that you turn on yourself.
 - **Equipment Checkout does not answer while you send**: the finished result stays unchanged on the phone. Trying
   again sends the same request, so Equipment Checkout records it once.
 - **The sign-in has expired**: the app asks you to sign in again. The count stays on the phone.
-- **The Equipment Checkout address was changed during a count** (from the next release): the count is not sent to
+- **The Equipment Checkout address was changed during a count**: the count is not sent to
   either address. The app tells you to change the address back or to start a new count.
 - **Equipment counting is turned off**: the addresses, the sign-in and the equipment count on the phone are
   forgotten, also when the count has not been sent. The app asks first. Counts from CSV files stay.
@@ -218,7 +218,7 @@ Stock Counter has one integration, with Equipment Checkout. It is optional and o
 Equipment Checkout records the count and marks the items nobody found as missing, for follow-up.
 
 - **Setting up, signing in and counting** step by step:
-  [Counting equipment from JSP-IT Business Suite](#counting-equipment-from-jsp-it-business-suite).
+  [Counting equipment from Business Suite](#counting-equipment-from-business-suite).
 - **Roles**: with the suite account you have the rights you have in Equipment Checkout. A sign-in or a token is only
   used with the address it was given for.
 - **Who owns the data**: Equipment Checkout owns the items and the recorded counts. Stock Counter keeps a copy of
@@ -310,9 +310,9 @@ with a leading zero matches its EAN-13 or UPC-A, and the GTIN in a GS1 code (app
 cartons) finds the product that has that GTIN. A code can also be an SKU. Cartons with their own GTIN-14 are
 found when that code is in the product's barcode list.
 
-## Counting equipment from JSP-IT Business Suite
+## Counting equipment from Business Suite
 
-Organisations that run [JSP-IT Business Suite](https://github.com/JSP-IT/jsp-business-suite) can count the
+Organisations that run [Business Suite](https://github.com/JSP-IT/jsp-business-suite) can count the
 equipment of its **Equipment Checkout** app with Stock Counter: walk round with the phone, scan the QR labels
 printed by Equipment Checkout, and send the result back. Items that were not found and are not on loan are then
 marked **missing** in Equipment Checkout for follow-up; the mark ends when the item is found in a later count,
@@ -321,7 +321,7 @@ checked out or returned.
 **Setting up** (once): **Settings → Set up equipment counting**.
 
 - **Equipment Checkout address**, for example `https://equipment.example.com`.
-- **Sign-in**: either your **JSP-IT Business Suite account** (enter the suite's sign-in address, the issuer, for
+- **Sign-in**: either your **Business Suite account** (enter the suite's sign-in address, the issuer, for
   example `https://auth.example.com/realms/jsp-suite`), or an **Equipment Checkout API token** with write access,
   for organisations that use Equipment Checkout without the suite's single sign-on.
 - Only HTTPS addresses are accepted. The entry **Count equipment from the suite** appears on the counts screen
@@ -418,7 +418,7 @@ app/src/main/java/fi/jspit/stockcounter/
 ├── csv/         CSV reading and writing, product import, discrepancy report
 ├── data/        Room database (sessions and items, equipment counts) and the repositories
 ├── settings/    Theme, CSV format, scanning options; language through Android's per-app language
-├── suite/       JSP-IT Business Suite: OpenID Connect with PKCE, encrypted token store, Equipment Checkout API
+├── suite/       Business Suite: OpenID Connect with PKCE, encrypted token store, Equipment Checkout API
 └── ui/          Compose screens: counts, count list and sheet, scanner, summary, settings, equipment; navigation
 ```
 
