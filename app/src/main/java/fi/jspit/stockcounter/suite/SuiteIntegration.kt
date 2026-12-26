@@ -13,7 +13,7 @@ import org.json.JSONObject
 
 /** How the app signs in to Equipment Checkout. */
 enum class SignInMethod {
-    /** The person's own account in JSP-IT Business Suite, through the browser. */
+    /** The person's own account in Business Suite, through the browser. */
     SUITE,
 
     /** An API token made in Equipment Checkout (with write access). */
@@ -35,7 +35,7 @@ data class SuiteState(
 )
 
 /**
- * Counting equipment from JSP-IT Business Suite. It is off until the addresses are entered. Sign-in uses OpenID
+ * Counting equipment from Business Suite. It is off until the addresses are entered. Sign-in uses OpenID
  * Connect with PKCE in the system browser; the tokens are kept encrypted with a key in the Android Keystore
  * ([secrets]) and are never logged or shown. With an API token, the token is kept the same way.
  */

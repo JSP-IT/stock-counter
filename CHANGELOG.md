@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-26
+
 ### Security
 
 - An equipment count is only sent to the Equipment Checkout address it was counted from, with the sign-in or API
@@ -16,6 +18,10 @@ All notable changes to this project are documented in this file. The format is b
 ### Fixed
 
 - Missing spaces in two Finnish messages about Equipment Checkout refusing a request.
+
+### Changed
+
+- The app calls the suite **Business Suite**, as the suite itself does. Before it was JSP-IT Business Suite.
 
 ## [0.2.0] - 2026-12-13
 
@@ -82,7 +88,8 @@ versions install over it.
 - Unit, database and Compose UI tests with Robolectric; CI with lint, tests, licence check and APK builds;
   release workflow that builds, signs and publishes the APK with a checksum.
 
-[Unreleased]: https://github.com/JSP-IT/stock-counter/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/JSP-IT/stock-counter/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/JSP-IT/stock-counter/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/JSP-IT/stock-counter/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/JSP-IT/stock-counter/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/JSP-IT/stock-counter/releases/tag/v0.1.0
