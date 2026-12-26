@@ -13,6 +13,10 @@ All notable changes to this project are documented in this file. The format is b
   count went to the old address with the new token. Now it stays on the phone, and the app tells you to change the
   address back or to start a new count.
 
+### Fixed
+
+- Missing spaces in two Finnish messages about Equipment Checkout refusing a request.
+
 ## [0.2.0] - 2026-12-13
 
 The first release signed with the project key. Builds of v0.1.0 and v0.1.1 were signed with test keys and cannot
