@@ -38,6 +38,12 @@ sealed class SuiteException(message: String, cause: Throwable? = null) : Excepti
     /** The server answered with an error: its `error` code and `message`, as the interoperability standard has them. */
     class Server(val status: Int, val code: String, val detail: String) : SuiteException("HTTP $status $code")
 
+    /**
+     * The sign-in or token is for another Equipment Checkout than [address], where the request would go. It is
+     * never sent there.
+     */
+    class AddressChanged(val address: String) : SuiteException("another address is configured")
+
     /** The answer was not what the app expected. */
     class BadAnswer : SuiteException("unexpected answer")
 }

@@ -249,6 +249,7 @@
     <string name="problem_refused">Lainausrekisterihylkäsi pyynnön: %1$s</string>
     <string name="problem_refused_status">Lainausrekisterihylkäsi pyynnön (virhe %1$d). Yritä myöhemmin uudelleen.</string>
     <string name="problem_bad_answer">Vastaus ei tullut Lainausrekisteristä tai suitesta. Tarkista osoitteet välineiden laskennan asetuksista.</string>
+    <string name="problem_address_changed">Tämä laskenta on tehty osoitteessa %1$s, ja sovellus käyttää nyt toista osoitetta. Laskentaa ei lähetetty, ja se säilyy tässä puhelimessa. Jos haluat lähettää sen, palauta osoite välineiden laskennan asetuksissa. Muuten aloita uusi laskenta.</string>
     <string name="problem_no_browser">Kirjautumiseen ei löytynyt selainta.</string>
     <string name="sign_in_cancelled">Kirjautuminen peruttiin.</string>
     <string name="sign_in_expired">Kirjautuminen kesti liian kauan tai aloitettiin muualla. Kirjaudu uudelleen.</string>

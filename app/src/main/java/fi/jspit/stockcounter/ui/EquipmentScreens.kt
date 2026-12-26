@@ -313,6 +313,7 @@ private fun ProblemCard(problem: EquipmentProblem, method: SignInMethod, onSignI
         } else {
             stringResource(R.string.problem_refused, problem.message)
         }
+        is EquipmentProblem.AddressChanged -> stringResource(R.string.problem_address_changed, problem.address)
         EquipmentProblem.BadAnswer -> stringResource(R.string.problem_bad_answer)
         EquipmentProblem.NoBrowser -> stringResource(R.string.problem_no_browser)
     }

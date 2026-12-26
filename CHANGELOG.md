@@ -6,6 +6,13 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Security
+
+- An equipment count is only sent to the Equipment Checkout address it was counted from, with the sign-in or API
+  token given for that address. Earlier, when the address was changed while a count was waiting on the phone, the
+  count went to the old address with the new token. Now it stays on the phone, and the app tells you to change the
+  address back or to start a new count.
+
 ## [0.2.0] - 2026-12-13
 
 The first release signed with the project key. Builds of v0.1.0 and v0.1.1 were signed with test keys and cannot
