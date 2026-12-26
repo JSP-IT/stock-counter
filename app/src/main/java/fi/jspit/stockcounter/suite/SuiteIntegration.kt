@@ -131,6 +131,7 @@ class SuiteIntegration(
 
     /** Exchanges the code for tokens when the redirect answers the sign-in this app started. */
     fun completeSignIn(code: String?, state: String?, error: String?) {
+        val config = config
         val pending = synchronized(lock) {
             val text = secrets.get(PENDING)
             secrets.forget(PENDING)
@@ -142,6 +143,8 @@ class SuiteIntegration(
         if (code.isNullOrEmpty()) throw SignInEnded(SignInProblem.FAILED)
         val tokens = rethrowIo { oidc.exchange(pending.text("token"), CLIENT_ID, REDIRECT_URI, code, pending.text("verifier")) }
         synchronized(lock) {
+            // The addresses were changed during the exchange: these tokens belong to the earlier ones.
+            if (readConfig() != config) throw SignInEnded(SignInProblem.EXPIRED)
             saveTokens(tokens, pending.text("token"))
             publish()
         }
@@ -152,11 +155,14 @@ class SuiteIntegration(
     }
 
     /**
-     * A valid access token for Equipment Checkout: the API token, or the suite's access token, refreshed when it
-     * expires within 30 seconds. Throws [SuiteException.SignInNeeded] when the person has to sign in again.
+     * A valid access token for the Equipment Checkout at [equipmentUrl]: the API token, or the suite's access token, refreshed when it
+     * expires within 30 seconds. Throws [SuiteException.SignInNeeded] when the person has to sign in again,
+     * and [SuiteException.AddressChanged] when the credentials were given for another address: they never go to an
+     * address they were not given for.
      */
-    fun accessToken(): String = synchronized(lock) {
+    fun accessToken(equipmentUrl: String): String = synchronized(lock) {
         val config = readConfig() ?: throw SuiteException.SignInNeeded()
+        if (config.equipmentUrl != equipmentUrl) throw SuiteException.AddressChanged(equipmentUrl)
         if (config.method == SignInMethod.API_TOKEN) return@synchronized secrets.get(API_TOKEN) ?: throw SuiteException.SignInNeeded()
         val stored = secrets.get(TOKENS)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: throw signedOut()
         val access = stored.text("access")

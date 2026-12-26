@@ -36,6 +36,9 @@ CI runs the same. If you change the user interface, render the screenshots with
 
 ## Guidelines
 
+The lasting rules of the app, for people and for AI agents, are in
+[.github/copilot-instructions.md](.github/copilot-instructions.md); [AGENTS.md](AGENTS.md) points to the same file.
+
 - **Small, focused pull requests** with a clear description of the change and why it is needed.
 - **Tests:** add or update tests with every behaviour change. Counting rules and CSV handling have unit tests in
   `app/src/test`; the counting workflows have Compose UI tests in `CountingFlowTest`.

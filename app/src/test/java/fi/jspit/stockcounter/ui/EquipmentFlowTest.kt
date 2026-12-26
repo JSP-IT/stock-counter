@@ -143,6 +143,41 @@ class EquipmentFlowTest {
     }
 
     @Test
+    fun `a count is not sent when the address was changed, and can be sent after changing it back`() {
+        sendFails = false
+        rule.waitForTag("equipmentEntry")
+        rule.onNodeWithTag("equipmentEntry").performClick()
+        rule.waitForTag("download")
+        rule.onNodeWithTag("download").performClick()
+        rule.waitForTag("equipmentScan")
+        rule.onNodeWithTag("equipmentScan").performClick()
+        typeCode("DEMO-TL-01")
+        rule.waitForTag("scanFound")
+        rule.onNodeWithTag("scanDone").performClick()
+        rule.waitForTag("send")
+
+        // Another address with its own token: nothing goes to either address, and the count can still be changed.
+        val requestsBefore = transport.requests.size
+        suite.configure(SuiteConfig("https://other.example.com", SignInMethod.API_TOKEN, ""), "other-token")
+        rule.onNodeWithTag("send").performClick()
+        rule.waitForTag("problem")
+        rule.onNodeWithText(s(R.string.problem_address_changed, CHECKOUT)).assertIsDisplayed()
+        assertEquals(requestsBefore, transport.requests.size)
+        val kept = runBlocking { equipment.currentNow()!! }
+        assertEquals(1, kept.found)
+        assertTrue(!kept.sent && !kept.fixed)
+
+        suite.configure(SuiteConfig(CHECKOUT, SignInMethod.API_TOKEN, ""), "example-token")
+        rule.onNodeWithTag("resultList").performScrollToNode(hasTestTag("send"))
+        rule.onNodeWithTag("send").performClick()
+        rule.waitForTag("sent")
+        val send = transport.requests.single { it.method == "POST" }
+        assertEquals("$CHECKOUT/api/v1/inventory/counts", send.url)
+        assertEquals("Bearer example-token", send.headers["Authorization"])
+        assertTrue(transport.requests.none { it.headers["Authorization"] == "Bearer other-token" })
+    }
+
+    @Test
     fun `an unreachable Equipment Checkout leaves the app usable`() {
         transport.handler = { throw IOException("offline") }
         rule.waitForTag("equipmentEntry")

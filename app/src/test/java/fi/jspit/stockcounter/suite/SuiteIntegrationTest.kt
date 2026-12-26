@@ -55,27 +55,27 @@ class SuiteIntegrationTest {
     fun `it is off until the addresses are entered`() {
         assertNull(suite.state.value.config)
         assertFalse(suite.state.value.signedIn)
-        expectProblem<SuiteException.SignInNeeded> { suite.accessToken() }
+        expectProblem<SuiteException.SignInNeeded> { suite.accessToken(CHECKOUT) }
     }
 
     @Test
     fun `signing in keeps the tokens encrypted and refreshes them`() {
         signIn()
         assertTrue(suite.state.value.signedIn)
-        assertEquals("access-1", suite.accessToken())
+        assertEquals("access-1", suite.accessToken(CHECKOUT))
         val exchange = transport.requests.last { it.method == "POST" }
         assertTrue(exchange.body!!.contains("code_verifier="))
         assertFalse("tokens are not stored in the clear", stored().contains("access-1") || stored().contains("refresh-1"))
 
         // Within 30 seconds of expiry the token is refreshed with the refresh token.
         now += 280_000
-        assertEquals("access-2", suite.accessToken())
+        assertEquals("access-2", suite.accessToken(CHECKOUT))
         assertTrue(transport.requests.last().body!!.contains("refresh_token=refresh-1"))
 
         // A refused refresh token means signing in again.
         now += 400_000
         transport.handler = { json(400, """{"error":"invalid_grant"}""") }
-        expectProblem<SuiteException.SignInNeeded> { suite.accessToken() }
+        expectProblem<SuiteException.SignInNeeded> { suite.accessToken(CHECKOUT) }
         assertFalse(suite.state.value.signedIn)
     }
 
@@ -116,10 +116,31 @@ class SuiteIntegrationTest {
     }
 
     @Test
+    fun `credentials are not given for another address than their own`() {
+        suite.configure(SuiteConfig("https://other.example.com", SignInMethod.API_TOKEN, ""), "eqc_other")
+        val e = expectProblem<SuiteException.AddressChanged> { suite.accessToken(CHECKOUT) }
+        assertEquals(CHECKOUT, e.address)
+        assertEquals("eqc_other", suite.accessToken("https://other.example.com"))
+    }
+
+    @Test
+    fun `tokens that arrive after the addresses were changed are not kept`() {
+        suite.configure(SuiteConfig(CHECKOUT, SignInMethod.SUITE, ISSUER), null)
+        val state = query(suite.beginSignIn())["state"]
+        transport.handler = {
+            suite.configure(SuiteConfig("https://other.example.com", SignInMethod.SUITE, ISSUER), null)
+            json(200, """{"access_token":"access-1","token_type":"Bearer","expires_in":300,"refresh_token":"refresh-1"}""")
+        }
+        expectProblem<SuiteIntegration.SignInEnded> { suite.completeSignIn("code-1", state, null) }
+        assertFalse(suite.state.value.signedIn)
+        assertEquals("", stored())
+    }
+
+    @Test
     fun `an API token is kept encrypted and used as it is`() {
         suite.configure(SuiteConfig(CHECKOUT, SignInMethod.API_TOKEN, ""), "eqc_example")
         assertTrue(suite.state.value.signedIn)
-        assertEquals("eqc_example", suite.accessToken())
+        assertEquals("eqc_example", suite.accessToken(CHECKOUT))
         assertFalse(stored().contains("eqc_example"))
         assertTrue(transport.requests.isEmpty())
     }
@@ -128,7 +149,7 @@ class SuiteIntegrationTest {
     fun `a secret that can no longer be decrypted means signing in again`() {
         signIn()
         cipher.broken = true
-        expectProblem<SuiteException.SignInNeeded> { suite.accessToken() }
+        expectProblem<SuiteException.SignInNeeded> { suite.accessToken(CHECKOUT) }
         cipher.broken = false
         assertFalse(suite.state.value.signedIn)
     }

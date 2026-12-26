@@ -36,6 +36,8 @@ the app that uses the network, and it is off until you set it up.
 - [Screenshots](#screenshots)
 - [Installation](#installation)
 - [Usage](#usage)
+- [Operating Modes and Deployment Options](#operating-modes-and-deployment-options)
+- [Integrations with other JSP-IT applications](#integrations-with-other-jsp-it-applications)
 - [Product lists (CSV import)](#product-lists-csv-import)
 - [Discrepancy report (CSV export)](#discrepancy-report-csv-export)
 - [Supported barcode formats](#supported-barcode-formats)
@@ -151,6 +153,85 @@ Tips:
 - Long product lists: search by part of the name, SKU or barcode, and use **Not counted** to see what is left.
 - **Undo** in the scanner reverts the last change to a count, including the one a scan made.
 
+## Operating Modes and Deployment Options
+
+Stock Counter works on its own on one phone, without JSP-IT Business Suite, an account or a server. That is the
+default. Counting the suite's equipment is an extra that you turn on yourself.
+
+| Mode | Support | In this app |
+| --- | --- | --- |
+| Standalone | Supported | The default. Install the APK and count from your own CSV product lists. |
+| Server | Not supported | The app has no server part. Each phone has its own counts; they are not shared between phones. |
+| Local | Not applicable | Meant for apps that run in a browser. This is a phone app; see Offline. |
+| Offline | Supported | Importing, scanning, counting, the summary and the CSV report need no network at all. An equipment count needs it for signing in, downloading the list and sending the result, not for scanning. |
+| Isolated | Not applicable | A setting for servers. In this app all network use is off until you set up equipment counting, and off again when you turn it off. |
+| Headless | Not supported | Counting is done with the camera and by hand, so there is no command-line version. |
+| Suite-integrated | Supported | Optional equipment counts with Equipment Checkout, signed in with the suite account or an API token. |
+
+| | |
+| --- | --- |
+| Needs a server | No. Equipment counts need your organisation's Equipment Checkout. |
+| Internet | Not for counting. Equipment counts need a network that reaches the two addresses you enter; they can be inside your organisation. |
+| Sign-in | None for counting. Only the equipment connection has one. |
+| Where the data is | In the app's private database on the phone |
+| Data this app owns | Stock counts with their product lists, quantities and notes, and an equipment count until it has been sent |
+| Synchronization | None. The equipment list is downloaded once per count, and the result is sent once when you tap **Send**. |
+| Backup and restore | No cloud backup and no file that brings the counts back. Export the CSV report of each count you want to keep; see [Privacy and data](#privacy-and-data). |
+
+### When something is not available
+
+- **No network**: counting goes on. Downloading and sending say that the server could not be reached, and nothing
+  is lost.
+- **Equipment Checkout does not answer while you send**: the finished result stays unchanged on the phone. Trying
+  again sends the same request, so Equipment Checkout records it once.
+- **The sign-in has expired**: the app asks you to sign in again. The count stays on the phone.
+- **The Equipment Checkout address was changed during a count** (from the next release): the count is not sent to
+  either address. The app tells you to change the address back or to start a new count.
+- **Equipment counting is turned off**: the addresses, the sign-in and the equipment count on the phone are
+  forgotten, also when the count has not been sent. The app asks first. Counts from CSV files stay.
+- **The phone is lost or the app is uninstalled**: counts that were not exported or sent are lost.
+
+### Examples
+
+- **A small shop, one phone, no network**: export the product list from the cash register as CSV, copy it to the
+  phone, count, and bring the CSV report back. Nothing has to be set up.
+- **Two people count a warehouse**: give each phone the part of the product list for its own shelves. The app does
+  not combine counts, so each phone gives its own report.
+- **The equipment of an organisation**: enter the Equipment Checkout address and the suite's sign-in address once,
+  download the list in the office, scan in a storeroom without a signal, and send the result when the phone is
+  online again.
+
+**Limits**: one equipment count at a time; the equipment list is as old as its download; results of product counts
+are never sent anywhere, only exported as files. How the modes work in the whole suite:
+[operating modes](https://github.com/JSP-IT/jsp-business-suite/blob/main/docs/operating-modes.md).
+
+## Integrations with other JSP-IT applications
+
+Stock Counter has one integration, with Equipment Checkout. It is optional and off until you set it up.
+
+| Application | Integration | Data exchanged | Requirements |
+| --- | --- | --- | --- |
+| Equipment Checkout | Item list, to this app | Items with the codes of their labels, location, and whether they are on loan or missing | Equipment Checkout 0.5.0 or later, its address, and the suite account or an API token |
+| Equipment Checkout | Count result, from this app | Time, location, and the found, missing, on-loan and unknown codes | The same; an API token needs write access |
+
+**Example**: once a year the storeroom is counted. You download its items, scan the labels and send the result.
+Equipment Checkout records the count and marks the items nobody found as missing, for follow-up.
+
+- **Setting up, signing in and counting** step by step:
+  [Counting equipment from JSP-IT Business Suite](#counting-equipment-from-jsp-it-business-suite).
+- **Roles**: with the suite account you have the rights you have in Equipment Checkout. A sign-in or a token is only
+  used with the address it was given for.
+- **Who owns the data**: Equipment Checkout owns the items and the recorded counts. Stock Counter keeps a copy of
+  the list for one count, and changes nothing in Equipment Checkout except by sending a result.
+- **When Equipment Checkout is away**: a new list cannot be downloaded, and a finished count waits on the phone.
+  With its isolated mode on, Equipment Checkout does not accept the suite sign-in, but its own API tokens work.
+- **Files**: [product lists](#product-lists-csv-import) come in and
+  [discrepancy reports](#discrepancy-report-csv-export) go out as CSV. They are for your cash register, ERP or
+  spreadsheet, and are not tied to any JSP-IT app.
+
+How the apps of the suite work together:
+[app connections](https://github.com/JSP-IT/jsp-business-suite/blob/main/docs/app-connections.md).
+
 ## Product lists (CSV import)
 
 The first row must contain column names. Columns can be in any order, extra columns are ignored, and names are
@@ -235,7 +316,7 @@ Organisations that run [JSP-IT Business Suite](https://github.com/JSP-IT/jsp-bus
 equipment of its **Equipment Checkout** app with Stock Counter: walk round with the phone, scan the QR labels
 printed by Equipment Checkout, and send the result back. Items that were not found and are not on loan are then
 marked **missing** in Equipment Checkout for follow-up; the mark ends when the item is found in a later count,
-checked out or returned. This part is optional, and everything else in Stock Counter works without it.
+checked out or returned.
 
 **Setting up** (once): **Settings → Set up equipment counting**.
 

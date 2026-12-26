@@ -40,6 +40,9 @@ sealed interface EquipmentProblem {
     /** Equipment Checkout refused the request, with its message. */
     data class Refused(val status: Int, val message: String) : EquipmentProblem
 
+    /** The count was made at [address], and the app now uses another one. The count was not sent anywhere. */
+    data class AddressChanged(val address: String) : EquipmentProblem
+
     /** The answer did not come from Equipment Checkout or the suite: the addresses may be wrong. */
     data object BadAnswer : EquipmentProblem
 
@@ -74,17 +77,22 @@ class EquipmentViewModel(private val repository: EquipmentRepository, private va
     /** Downloads the items to count and starts a new count with them. */
     fun download(location: String) = launchWork(EquipmentWork.DOWNLOADING) {
         val config = suite.config ?: return@launchWork
-        val items = suite.api.items(config.equipmentUrl, suite.accessToken(), location)
+        val items = suite.api.items(config.equipmentUrl, suite.accessToken(config.equipmentUrl), location)
         repository.start(config.equipmentUrl, location, items)
         mutableScan.value = null
     }
 
-    /** Sends the result. A retry sends the same request with the same Idempotency-Key. */
+    /**
+     * Sends the result to the address it was counted from, and nowhere else: when the address has been changed, the
+     * count stays on the phone unsent. A retry sends the same request with the same Idempotency-Key.
+     */
     fun send() = launchWork(EquipmentWork.SENDING) {
         val count = repository.currentNow() ?: return@launchWork
         if (count.sent) return@launchWork
+        val config = suite.config
+        if (config != null && config.equipmentUrl != count.equipmentUrl) throw SuiteException.AddressChanged(count.equipmentUrl)
         val (payload, key) = repository.prepareSend() ?: return@launchWork
-        val sent = suite.api.send(count.equipmentUrl, suite.accessToken(), payload, key)
+        val sent = suite.api.send(count.equipmentUrl, suite.accessToken(count.equipmentUrl), payload, key)
         repository.markSent(sent.id, sent.url)
     }
 
@@ -148,6 +156,7 @@ class EquipmentViewModel(private val repository: EquipmentRepository, private va
         }
         is SuiteException.Forbidden -> EquipmentProblem.Forbidden
         is SuiteException.Server -> EquipmentProblem.Refused(e.status, e.detail)
+        is SuiteException.AddressChanged -> EquipmentProblem.AddressChanged(e.address)
         else -> EquipmentProblem.BadAnswer
     }
 }

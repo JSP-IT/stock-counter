@@ -249,6 +249,7 @@
     <string name="problem_refused">Equipment Checkout refused the request: %1$s</string>
     <string name="problem_refused_status">Equipment Checkout refused the request (error %1$d). Try again later.</string>
     <string name="problem_bad_answer">The answer did not come from Equipment Checkout or the suite. Check the addresses in the equipment counting settings.</string>
+    <string name="problem_address_changed">This count was made at %1$s, and the app now uses another address. The count was not sent and stays on this phone. To send it, change the address back in the equipment counting settings. Otherwise start a new count.</string>
     <string name="problem_no_browser">No browser was found for signing in.</string>
     <string name="sign_in_cancelled">The sign-in was cancelled.</string>
     <string name="sign_in_expired">The sign-in took too long or was started elsewhere. Sign in again.</string>
