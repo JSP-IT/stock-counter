@@ -13,7 +13,7 @@ a **CSV file**, **scan barcodes** with the phone camera or type them in, and cou
 change is saved at once on the phone, so you can stop and continue later. The app compares the counted
 quantities with the expected ones, highlights **shortages and surpluses**, and exports a **discrepancy report
 as CSV** for your spreadsheet, cash register or ERP. The app is in **Finnish and English**, with light and dark
-themes.
+themes. In Finnish it is called *Inventaariolaskuri*.
 
 The app works **offline**. Counting from CSV files needs no account and sends your product or count data
 nowhere. Organisations that use **Business Suite** can also, optionally, **count the equipment of
