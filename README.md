@@ -149,7 +149,6 @@ fingerprint, under **Signing**.
    Choose where to save the file.
 6. **Mark the count complete** from the summary or the ⋮ menu when you are done. A completed count is read-only
    and can be reopened.
-
 7. **Make follow-up tasks** (optional) from the summary of a completed count: choose the differences that someone
    should look into and save them as a file. See [Follow-up tasks](#follow-up-tasks-json-export).
 
@@ -220,8 +219,8 @@ until you set it up. Business Checklists gets a file that you save and carry you
 | Application | Integration | Data exchanged | Requirements |
 | --- | --- | --- | --- |
 | Equipment Checkout | Item list, to this app | Items with the codes of their labels, location, and whether they are on loan or missing | Equipment Checkout 0.5.0 or later, its address, and the suite account or an API token |
-| Business Checklists | Follow-up tasks, from this app as a file | The chosen differences: product code, name, location, unit, expected and counted quantity, and the count's name and completion time | A version of Business Checklists that has *Import tasks*; no address, account or network in this app |
 | Equipment Checkout | Count result, from this app | Time, location, and the found, missing, on-loan and unknown codes | The same; an API token needs write access |
+| Business Checklists | Follow-up tasks, from this app as a file | The chosen differences: product code, name, location, unit, expected and counted quantity, and the count's name and completion time | A version of Business Checklists that has *Import tasks*; no address, account or network in this app |
 
 **Example**: once a year the storeroom is counted. You download its items, scan the labels and send the result.
 Equipment Checkout records the count and marks the items nobody found as missing, for follow-up.
