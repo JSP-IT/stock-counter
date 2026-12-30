@@ -13,6 +13,11 @@ All notable changes to this project are documented in this file. The format is b
   works without a network and is not sent anywhere.
 - Database version 3 with a random id for each count that is exported this way; existing counts are kept.
 
+### Fixed
+
+- Importing a product list no longer keeps the apostrophe that other programs put in front of a text starting with `=`,
+  `+`, `-` or `@`, so that spreadsheets do not run it as a formula. The product code `'-K1` is now read as `-K1`.
+
 ## [0.2.1] - 2026-12-26
 
 ### Security

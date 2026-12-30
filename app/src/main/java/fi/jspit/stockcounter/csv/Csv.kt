@@ -151,5 +151,12 @@ class CsvWriter(private val delimiter: Char, private val out: Appendable) {
          */
         fun safeText(text: String): String =
             if (text.isNotEmpty() && text[0] in "=+-@\t\r") "'$text" else text
+
+        /**
+         * The text as it was before [safeText], also when another program has written it. Only the apostrophe in front
+         * of a character that starts a formula goes: names such as "'t Hof" keep theirs.
+         */
+        fun plainText(text: String): String =
+            if (text.length > 1 && text[0] == '\'' && text[1] in "=+-@\t\r") text.substring(1) else text
     }
 }

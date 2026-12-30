@@ -41,6 +41,16 @@ class ProductImportTest {
     }
 
     @Test
+    fun `the apostrophe that protects from formulas is not a part of the text`() {
+        val result = parse("SKU;Name;Location;Quantity\n'-K1;'+Adapter;'@A;'-2\nK2;'t Hof;';3\nK3;''=x;B;1\n")
+        val (first, second, third) = result.products
+        assertEquals(listOf("-K1", "+Adapter", "@A"), listOf(first.sku, first.name, first.location))
+        assertEquals(Quantity.of(-2), first.expected)
+        assertEquals(listOf("'t Hof", "'"), listOf(second.name, second.location))
+        assertEquals("''=x", third.name)
+    }
+
+    @Test
     fun `optional columns may be missing and empty quantities are allowed`() {
         val result = parse("Name\nA\nB\n")
         assertEquals(listOf("A", "B"), result.products.map { it.name })
