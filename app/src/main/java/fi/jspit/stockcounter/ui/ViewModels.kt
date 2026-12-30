@@ -234,6 +234,10 @@ class SessionViewModel(
         viewModelScope.launch { repository.setComplete(sessionId, complete) }
     }
 
+    fun ensureExportId() {
+        viewModelScope.launch { repository.ensureExportId(sessionId) }
+    }
+
     fun delete(onDeleted: () -> Unit) {
         viewModelScope.launch {
             repository.deleteSession(sessionId)

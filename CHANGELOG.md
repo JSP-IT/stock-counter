@@ -6,6 +6,13 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+
+- **Follow-up tasks** (optional): choose differences of a completed count and save them as a file that Business Checklists
+  turns into tasks. The app shows the exact content before you save it. The file has no costs, notes or other products,
+  works without a network and is not sent anywhere.
+- Database version 3 with a random id for each count that is exported this way; existing counts are kept.
+
 ## [0.2.1] - 2026-12-26
 
 ### Security

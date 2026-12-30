@@ -24,6 +24,8 @@ data class SessionEntity(
     @ColumnInfo(name = "created_at") val createdAt: Long,
     @ColumnInfo(name = "updated_at") val updatedAt: Long,
     @ColumnInfo(name = "completed_at") val completedAt: Long? = null,
+    /** A random id for exported files, made when it is first needed (see [InventoryRepository.ensureExportId]). */
+    @ColumnInfo(name = "export_id") val exportId: String? = null,
 )
 
 @Entity(
@@ -95,6 +97,9 @@ interface InventoryDao {
     @Update
     suspend fun updateSession(session: SessionEntity)
 
+    @Query("UPDATE sessions SET export_id = :exportId WHERE id = :id AND export_id IS NULL")
+    suspend fun setExportId(id: Long, exportId: String)
+
     @Query("DELETE FROM sessions WHERE id = :id")
     suspend fun deleteSession(id: Long)
 
@@ -117,12 +122,15 @@ interface InventoryDao {
     suspend fun touchSession(id: Long, now: Long)
 }
 
-/** Version 2 adds the equipment count of the suite integration; the counts of version 1 are kept as they are. */
+/**
+ * Version 2 adds the equipment count of the suite integration and version 3 the export id of a count; the counts of
+ * earlier versions are kept as they are.
+ */
 @Database(
     entities = [SessionEntity::class, ItemEntity::class, EquipmentCountEntity::class, EquipmentItemEntity::class, EquipmentUnknownCodeEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 abstract class InventoryDatabase : RoomDatabase() {
     abstract fun dao(): InventoryDao

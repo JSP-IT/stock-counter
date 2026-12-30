@@ -8,6 +8,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,9 +37,13 @@ import fi.jspit.stockcounter.csv.ReportExport
 import fi.jspit.stockcounter.data.EquipmentScan
 import fi.jspit.stockcounter.openInBrowser
 import fi.jspit.stockcounter.suite.SignInMethod
+import fi.jspit.stockcounter.tasks.DiscrepancyTaskFile
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.IOException
+import java.io.OutputStream
 import java.time.LocalDate
 
 private const val SESSION = "session/{id}"
@@ -191,15 +196,7 @@ fun StockCounterNav(container: AppContainer, navController: NavHostController = 
                 val options = pending
                 if (uri != null && options != null) {
                     scope.launch {
-                        val ok = try {
-                            val out = context.contentResolver.openOutputStream(uri, "wt") ?: throw IOException("No output stream")
-                            vm.export(options, out)
-                            true
-                        } catch (e: IOException) {
-                            false
-                        } catch (e: SecurityException) {
-                            false
-                        }
+                        val ok = writeTo(context, uri) { vm.export(options, it) }
                         Toast.makeText(context, if (ok) saved else failed, Toast.LENGTH_LONG).show()
                     }
                 }
@@ -213,7 +210,47 @@ fun StockCounterNav(container: AppContainer, navController: NavHostController = 
                     pending = options
                     exportLauncher.launch(ReportExport.fileName(session?.name.orEmpty(), LocalDate.now()))
                 },
+                onTasks = { navController.navigate("session/$id/tasks?uncountedAsZero=$it") },
                 onComplete = vm::setComplete,
+            )
+        }
+        composable(
+            "$SESSION/tasks?uncountedAsZero={uncountedAsZero}",
+            arguments = listOf(
+                navArgument("id") { type = NavType.LongType },
+                navArgument("uncountedAsZero") { type = NavType.BoolType; defaultValue = false },
+            ),
+        ) { entry ->
+            val id = entry.arguments!!.getLong("id")
+            val parent = remember(entry) { navController.getBackStackEntry(SESSION) }
+            val vm = sessionViewModel(container, parent, id)
+            val session by vm.session.collectAsStateWithLifecycle()
+            val items by vm.items.collectAsStateWithLifecycle()
+            val context = LocalContext.current
+            val scope = rememberCoroutineScope()
+            var pending by remember { mutableStateOf<String?>(null) }
+            val saved = stringResource(R.string.tasks_saved)
+            val failed = stringResource(R.string.tasks_failed)
+            LaunchedEffect(id) { vm.ensureExportId() }
+            val saveLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(DiscrepancyTaskFile.MIME_TYPE)) { uri ->
+                val content = pending
+                if (uri != null && content != null) {
+                    scope.launch {
+                        val ok = writeTo(context, uri) { out -> withContext(Dispatchers.IO) { out.use { it.write(content.toByteArray()) } } }
+                        Toast.makeText(context, if (ok) saved else failed, Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+            TasksScreen(
+                session = session,
+                exportId = session?.exportId,
+                items = items.orEmpty(),
+                uncountedAsZero = entry.arguments!!.getBoolean("uncountedAsZero"),
+                onBack = { navController.popBackStack() },
+                onSave = { content ->
+                    pending = content
+                    saveLauncher.launch(ReportExport.fileName(session?.name.orEmpty(), LocalDate.now(), "json"))
+                },
             )
         }
         composable("settings") {
@@ -361,6 +398,16 @@ private fun equipmentViewModel(container: AppContainer, owner: ViewModelStoreOwn
 @Composable
 private fun sessionViewModel(container: AppContainer, owner: ViewModelStoreOwner, id: Long): SessionViewModel =
     viewModel(viewModelStoreOwner = owner, key = "session-$id") { SessionViewModel(container.repository, id) }
+
+/** Writes to the file the user chose for saving; false when it cannot be written. [write] closes the stream. */
+private suspend fun writeTo(context: android.content.Context, uri: Uri, write: suspend (OutputStream) -> Unit): Boolean = try {
+    write(context.contentResolver.openOutputStream(uri, "wt") ?: throw IOException("No output stream"))
+    true
+} catch (e: IOException) {
+    false
+} catch (e: SecurityException) {
+    false
+}
 
 /** Reads a chosen file; null when it is larger than the import limit. */
 private fun readLimited(context: android.content.Context, uri: Uri): ByteArray? {

@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -142,6 +143,24 @@ class RepositoryTest {
 
         repository.setComplete(first, false)
         assertNull(repository.sessionNow(first)!!.completedAt)
+    }
+
+    @Test
+    fun `a count gets its export id once, and every count its own`() = runBlocking {
+        val first = repository.createSession("First")
+        val second = repository.createSession("Second")
+        assertNull(repository.sessionNow(first)!!.exportId)
+        repository.ensureExportId(first)
+        val id = repository.sessionNow(first)!!.exportId!!
+        assertTrue(id, Regex("[0-9a-f]{32}").matches(id))
+        now = 9_000
+        repository.ensureExportId(first)
+        repository.renameSession(first, "Renamed", "")
+        repository.setComplete(first, true)
+        assertEquals(id, repository.sessionNow(first)!!.exportId)
+        assertNull(repository.sessionNow(second)!!.exportId)
+        repository.ensureExportId(second)
+        assertNotEquals(id, repository.sessionNow(second)!!.exportId)
     }
 
     @Test

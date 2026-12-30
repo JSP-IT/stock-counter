@@ -298,6 +298,17 @@ class ScreenshotTest {
         capture("05-summary", fi)
     }
 
+    private fun tasks(fi: Boolean) {
+        val id = sampleCount(fi)
+        runBlocking { repository.setComplete(id, true) }
+        show()
+        open("session/$id")
+        open("session/$id/tasks")
+        rule.waitUntil(5_000) { rule.onAllNodesWithTag("chooseAll").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithTag("chooseAll").performClick()
+        capture("12-follow-up-tasks", fi)
+    }
+
     private fun dark(fi: Boolean) {
         val id = sampleCount(fi)
         show(dark = true)
@@ -329,6 +340,11 @@ class ScreenshotTest {
 
     @Test @Config(qualifiers = FI)
     fun summaryFi() = summary(fi = true)
+
+    @Test fun tasks() = tasks(fi = false)
+
+    @Test @Config(qualifiers = FI)
+    fun tasksFi() = tasks(fi = true)
 
     @Test @Config(qualifiers = DARK)
     fun dark() = dark(fi = false)

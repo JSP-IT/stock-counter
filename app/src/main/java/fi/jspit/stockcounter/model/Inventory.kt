@@ -12,6 +12,8 @@ data class Session(
     val updatedAt: Long,
     /** When the count was marked complete; null while counting is still going on. */
     val completedAt: Long?,
+    /** A random id that tells this count from the counts of other phones in exported files; null until one is made. */
+    val exportId: String? = null,
 ) {
     val isComplete get() = completedAt != null
 }
@@ -97,6 +99,14 @@ object Counting {
     fun effectiveCounted(item: Item, uncountedAsZero: Boolean): Quantity? =
         item.counted ?: if (uncountedAsZero && item.expected != null) Quantity.ZERO else null
 }
+
+/**
+ * The products whose count differs from the list, in location and name order. When [uncountedAsZero] is set, products
+ * that were not counted are taken as missing.
+ */
+fun differencesOf(items: List<Item>, uncountedAsZero: Boolean = false): List<Item> = items
+    .filter { statusOf(it.expected, Counting.effectiveCounted(it, uncountedAsZero)).isDiscrepancy }
+    .sortedWith(compareBy({ it.location.lowercase() }, { it.title.lowercase() }))
 
 /** The figures of a count: how far it is and what differs. */
 data class Summary(
