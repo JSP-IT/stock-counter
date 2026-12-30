@@ -89,7 +89,7 @@ object ProductImport {
         val problems = mutableListOf<ImportProblem>()
         val seen = mutableSetOf<Pair<String, String>>()
         rowLoop@ for (row in rows.drop(1)) {
-            fun cell(column: Column): String = index[column]?.let { row.cells.getOrNull(it) }?.let(::cleanText).orEmpty()
+            fun cell(column: Column): String = index[column]?.let { row.cells.getOrNull(it) }?.let { cleanText(Csv.plainText(it)) }.orEmpty()
             for (column in listOf(Column.SKU, Column.NAME, Column.LOCATION, Column.UNIT)) {
                 val limit = if (column == Column.UNIT) 20 else if (column == Column.NAME) MAX_TEXT else 100
                 if (cell(column).length > limit) {
