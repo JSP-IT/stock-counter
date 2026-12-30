@@ -10,6 +10,7 @@ import fi.jspit.stockcounter.model.Quantity
 import fi.jspit.stockcounter.model.Session
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.util.UUID
 
 data class SessionProgress(
     val id: Long,
@@ -68,6 +69,12 @@ class InventoryRepository(private val db: InventoryDatabase, private val clock: 
         val now = clock()
         dao.updateSession(session.copy(completedAt = if (complete) now else null, updatedAt = now))
     }
+
+    /**
+     * Gives the count its export id, once: 32 random hex digits. The counts of every phone are numbered from one, so
+     * only this tells them apart where exported files meet.
+     */
+    suspend fun ensureExportId(id: Long) = dao.setExportId(id, UUID.randomUUID().toString().replace("-", ""))
 
     suspend fun deleteSession(id: Long) = dao.deleteSession(id)
 
@@ -163,7 +170,7 @@ class InventoryRepository(private val db: InventoryDatabase, private val clock: 
     }
 }
 
-private fun SessionEntity.toModel() = Session(id, name, note, createdAt, updatedAt, completedAt)
+private fun SessionEntity.toModel() = Session(id, name, note, createdAt, updatedAt, completedAt, exportId)
 
 private fun ItemEntity.toModel() = Item(
     id = id,

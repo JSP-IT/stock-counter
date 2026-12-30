@@ -54,7 +54,7 @@ import fi.jspit.stockcounter.model.Counting
 import fi.jspit.stockcounter.model.Item
 import fi.jspit.stockcounter.model.Session
 import fi.jspit.stockcounter.model.Summary
-import fi.jspit.stockcounter.model.statusOf
+import fi.jspit.stockcounter.model.differencesOf
 import fi.jspit.stockcounter.ui.theme.LocalStatusColors
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -65,15 +65,13 @@ fun SummaryScreen(
     defaultFormat: CsvFormat,
     onBack: () -> Unit,
     onExport: (ExportOptions) -> Unit,
+    onTasks: (uncountedAsZero: Boolean) -> Unit,
     onComplete: (Boolean) -> Unit,
 ) {
     var uncountedAsZero by rememberSaveable { mutableStateOf(false) }
     var exporting by rememberSaveable { mutableStateOf(false) }
     val summary = remember(items, uncountedAsZero) { Summary.of(items, uncountedAsZero) }
-    val differences = remember(items, uncountedAsZero) {
-        items.filter { statusOf(it.expected, Counting.effectiveCounted(it, uncountedAsZero)).isDiscrepancy }
-            .sortedWith(compareBy({ it.location.lowercase() }, { it.title.lowercase() }))
-    }
+    val differences = remember(items, uncountedAsZero) { differencesOf(items, uncountedAsZero) }
     val colors = LocalStatusColors.current
 
     Scaffold(
@@ -186,6 +184,18 @@ fun SummaryScreen(
                     Button(onClick = { exporting = true }, modifier = Modifier.fillMaxWidth().height(56.dp).testTag("export")) {
                         Icon(Icons.Filled.FileDownload, contentDescription = null)
                         Text("  " + stringResource(R.string.action_export))
+                    }
+                    if (session != null && differences.isNotEmpty()) {
+                        OutlinedButton(
+                            onClick = { onTasks(uncountedAsZero) },
+                            enabled = session.isComplete,
+                            modifier = Modifier.fillMaxWidth().height(56.dp).testTag("tasks"),
+                        ) {
+                            Text(stringResource(R.string.action_make_tasks))
+                        }
+                        if (!session.isComplete) {
+                            Text(stringResource(R.string.tasks_complete_first), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                     if (session != null) {
                         OutlinedButton(onClick = { onComplete(!session.isComplete) }, modifier = Modifier.fillMaxWidth().height(56.dp).testTag("complete")) {

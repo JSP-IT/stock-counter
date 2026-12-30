@@ -4,9 +4,12 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import fi.jspit.stockcounter.model.Quantity
+import fi.jspit.stockcounter.model.Session
 import fi.jspit.stockcounter.suite.RemoteItem
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -16,6 +19,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 class EquipmentRepositoryTest {
@@ -167,6 +171,65 @@ class DatabaseMigrationTest {
             assertNotNull(equipment.currentNow())
         } finally {
             db.close()
+        }
+    }
+
+    /** Creates the database as version 2 of the app did, from the schema that was released with it. */
+    private fun createVersion2() {
+        val schema = JSONObject(File("schemas/fi.jspit.stockcounter.data.InventoryDatabase/2.json").readText()).getJSONObject("database")
+        val file = context.getDatabasePath(name)
+        file.parentFile?.mkdirs()
+        val db = SQLiteDatabase.openOrCreateDatabase(file, null)
+        try {
+            val entities = schema.getJSONArray("entities")
+            for (i in 0 until entities.length()) {
+                val entity = entities.getJSONObject(i)
+                val table = entity.getString("tableName")
+                db.execSQL(entity.getString("createSql").replace("\${TABLE_NAME}", table))
+                val indices = entity.optJSONArray("indices") ?: continue
+                for (j in 0 until indices.length()) db.execSQL(indices.getJSONObject(j).getString("createSql").replace("\${TABLE_NAME}", table))
+            }
+            val setup = schema.getJSONArray("setupQueries")
+            for (i in 0 until setup.length()) db.execSQL(setup.getString(i))
+            db.execSQL("INSERT INTO sessions (name, note, created_at, updated_at, completed_at) VALUES ('Year-end', 'north', 1, 2, 3)")
+            db.execSQL(
+                "INSERT INTO items (session_id, sku, barcodes, name, location, unit, expected_milli, counted_milli, note, added_during_count) " +
+                    "VALUES (1, 'A', '111', 'Apple', 'Shelf 1', 'kg', 10000, 9000, 'bruised', 0)",
+            )
+            // An equipment count that has been tried to send: its destination and key must stay as they are.
+            db.execSQL(
+                "INSERT INTO equipment_counts (equipment_url, location, downloaded_at, idempotency_key, counted_at) " +
+                    "VALUES ('https://equipment.example.com', 'Storage', 4, 'stock-counter-key', 5)",
+            )
+            db.version = 2
+        } finally {
+            db.close()
+        }
+    }
+
+    @Test
+    fun `counts of version 2 are kept and get an export id when they need one`() = runBlocking {
+        createVersion2()
+        val db = InventoryDatabase.open(context, name)
+        try {
+            val inventory = InventoryRepository(db)
+            val session = inventory.sessionNow(1)!!
+            assertEquals(Session(1, "Year-end", "north", 1, 2, 3, exportId = null), session)
+            val item = inventory.itemsNow(1).single()
+            assertEquals("bruised", item.note)
+            assertEquals(Quantity.of(9), item.counted)
+            inventory.ensureExportId(1)
+            assertEquals(32, inventory.sessionNow(1)!!.exportId!!.length)
+        } finally {
+            db.close()
+        }
+        val raw = SQLiteDatabase.openDatabase(context.getDatabasePath(name).path, null, SQLiteDatabase.OPEN_READONLY)
+        raw.use {
+            it.rawQuery("SELECT equipment_url, location, idempotency_key, counted_at, sent_id FROM equipment_counts", null).use { c ->
+                assertEquals(1, c.count)
+                c.moveToFirst()
+                assertEquals(listOf("https://equipment.example.com", "Storage", "stock-counter-key", "5", null), (0..4).map(c::getString))
+            }
         }
     }
 }

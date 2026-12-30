@@ -153,6 +153,25 @@
     <string name="format_finnish">Suomalainen (puolipisteet, desimaalipilkku)</string>
     <string name="format_english">Englantilainen (pilkut, desimaalipiste)</string>
 
+    <!-- Follow-up tasks -->
+    <string name="action_make_tasks">Tee jatkotehtäviä</string>
+    <string name="tasks_title">Jatkotehtävät</string>
+    <string name="tasks_intro">Valitse poikkeamat, jotka jonkun pitää selvittää, ja tallenna ne tiedostoon. Tarkistuslistat tekee tiedostosta tehtävät.</string>
+    <string name="tasks_complete_first">Merkitse ensin inventaario valmiiksi. Silloin poikkeamat eivät enää muutu.</string>
+    <string name="tasks_choose_all">Valitse kaikki</string>
+    <string name="tasks_choose_none">Poista valinnat</string>
+    <string name="tasks_limit">Yhdessä tiedostossa voi olla enintään %1$d tehtävää.</string>
+    <string name="tasks_content">Tiedostossa on inventaarion nimi ja valmistumisaika. Valituista tuotteista siinä on koodi, nimi, sijainti, yksikkö sekä odotettu ja laskettu määrä. Hinnat, huomautukset ja muut tuotteet jäävät pois.</string>
+    <string name="tasks_show_content">Näytä tiedoston sisältö</string>
+    <string name="tasks_file_content">Tiedoston sisältö</string>
+    <string name="tasks_privacy">Tiedosto tallennetaan vain valitsemaasi paikkaan. Sovellus ei lähetä sitä minnekään.</string>
+    <string name="tasks_saved">Tehtävätiedosto tallennettu.</string>
+    <string name="tasks_failed">Tehtävätiedostoa ei voitu tallentaa.</string>
+    <plurals name="tasks_chosen">
+        <item quantity="one">%1$d valittu</item>
+        <item quantity="other">%1$d valittu</item>
+    </plurals>
+
     <!-- Settings -->
     <string name="settings_title">Asetukset</string>
     <string name="settings_language">Kieli</string>

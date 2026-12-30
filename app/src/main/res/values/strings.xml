@@ -153,6 +153,25 @@
     <string name="format_finnish">Finnish (semicolons, decimal comma)</string>
     <string name="format_english">English (commas, decimal point)</string>
 
+    <!-- Follow-up tasks -->
+    <string name="action_make_tasks">Make follow-up tasks</string>
+    <string name="tasks_title">Follow-up tasks</string>
+    <string name="tasks_intro">Choose the differences that someone should look into and save them as a file. Business Checklists makes tasks from the file.</string>
+    <string name="tasks_complete_first">Mark the count complete first. Then the differences no longer change.</string>
+    <string name="tasks_choose_all">Choose all</string>
+    <string name="tasks_choose_none">Clear choices</string>
+    <string name="tasks_limit">One file can have at most %1$d tasks.</string>
+    <string name="tasks_content">The file has the name of the count and the time it was completed. Of each chosen product it has the code, name, location, unit, and the expected and counted quantity. Prices, notes and other products are left out.</string>
+    <string name="tasks_show_content">Show the content of the file</string>
+    <string name="tasks_file_content">Content of the file</string>
+    <string name="tasks_privacy">The file is saved only where you choose. The app does not send it anywhere.</string>
+    <string name="tasks_saved">Task file saved.</string>
+    <string name="tasks_failed">The task file could not be saved.</string>
+    <plurals name="tasks_chosen">
+        <item quantity="one">%1$d chosen</item>
+        <item quantity="other">%1$d chosen</item>
+    </plurals>
+
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_language">Language</string>

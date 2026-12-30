@@ -40,6 +40,7 @@ the app that uses the network, and it is off until you set it up.
 - [Integrations with other JSP-IT applications](#integrations-with-other-jsp-it-applications)
 - [Product lists (CSV import)](#product-lists-csv-import)
 - [Discrepancy report (CSV export)](#discrepancy-report-csv-export)
+- [Follow-up tasks (JSON export)](#follow-up-tasks-json-export)
 - [Supported barcode formats](#supported-barcode-formats)
 - [Counting equipment from Business Suite](#counting-equipment-from-business-suite)
 - [Sample files](#sample-files)
@@ -71,6 +72,9 @@ the app that uses the network, and it is off until you set it up.
   costs), and the list of differences. Optionally treat products not counted as missing.
 - **CSV export** of the whole count or only the differences, in Finnish (semicolon, decimal comma) or English
   (comma, decimal point) format.
+- **Follow-up tasks** (optional): choose differences of a completed count and save them as a file that
+  [Business Checklists](https://github.com/JSP-IT/business-checklists) turns into tasks. See
+  [Follow-up tasks](#follow-up-tasks-json-export).
 - **Finnish and English** interface, following the phone language or chosen in the app. Light, dark or system
   theme.
 - **Autosave**: every change is stored at once in a local database; nothing is lost if the phone rings or the
@@ -146,6 +150,9 @@ fingerprint, under **Signing**.
 6. **Mark the count complete** from the summary or the ⋮ menu when you are done. A completed count is read-only
    and can be reopened.
 
+7. **Make follow-up tasks** (optional) from the summary of a completed count: choose the differences that someone
+   should look into and save them as a file. See [Follow-up tasks](#follow-up-tasks-json-export).
+
 Tips:
 
 - A Bluetooth or USB barcode scanner in keyboard mode works in the scanner's **Type a code** dialog and in the
@@ -163,7 +170,7 @@ default. Counting the suite's equipment is an extra that you turn on yourself.
 | Standalone | Supported | The default. Install the APK and count from your own CSV product lists. |
 | Server | Not supported | The app has no server part. Each phone has its own counts; they are not shared between phones. |
 | Local | Not applicable | Meant for apps that run in a browser. This is a phone app; see Offline. |
-| Offline | Supported | Importing, scanning, counting, the summary and the CSV report need no network at all. An equipment count needs it for signing in, downloading the list and sending the result, not for scanning. |
+| Offline | Supported | Importing, scanning, counting, the summary, the CSV report and the follow-up task file need no network at all. An equipment count needs it for signing in, downloading the list and sending the result, not for scanning. |
 | Isolated | Not applicable | A setting for servers. In this app all network use is off until you set up equipment counting, and off again when you turn it off. |
 | Headless | Not supported | Counting is done with the camera and by hand, so there is no command-line version. |
 | Suite-integrated | Supported | Optional equipment counts with Equipment Checkout, signed in with the suite account or an API token. |
@@ -207,11 +214,13 @@ are never sent anywhere, only exported as files. How the modes work in the whole
 
 ## Integrations with other JSP-IT applications
 
-Stock Counter has one integration, with Equipment Checkout. It is optional and off until you set it up.
+Stock Counter has two integrations, and both are optional. Equipment Checkout is connected over the network and off
+until you set it up. Business Checklists gets a file that you save and carry yourself.
 
 | Application | Integration | Data exchanged | Requirements |
 | --- | --- | --- | --- |
 | Equipment Checkout | Item list, to this app | Items with the codes of their labels, location, and whether they are on loan or missing | Equipment Checkout 0.5.0 or later, its address, and the suite account or an API token |
+| Business Checklists | Follow-up tasks, from this app as a file | The chosen differences: product code, name, location, unit, expected and counted quantity, and the count's name and completion time | A version of Business Checklists that has *Import tasks*; no address, account or network in this app |
 | Equipment Checkout | Count result, from this app | Time, location, and the found, missing, on-loan and unknown codes | The same; an API token needs write access |
 
 **Example**: once a year the storeroom is counted. You download its items, scan the labels and send the result.
@@ -225,6 +234,9 @@ Equipment Checkout records the count and marks the items nobody found as missing
   the list for one count, and changes nothing in Equipment Checkout except by sending a result.
 - **When Equipment Checkout is away**: a new list cannot be downloaded, and a finished count waits on the phone.
   With its isolated mode on, Equipment Checkout does not accept the suite sign-in, but its own API tokens work.
+- **Follow-up of a stock count**: the December count shows two coffee bags too few. You choose that row, save the task
+  file and import it in Business Checklists, where it becomes the task *Investigate missing stock*. Neither app
+  changes any stock quantity.
 - **Files**: [product lists](#product-lists-csv-import) come in and
   [discrepancy reports](#discrepancy-report-csv-export) go out as CSV. They are for your cash register, ERP or
   spreadsheet, and are not tied to any JSP-IT app.
@@ -296,6 +308,34 @@ The report has one row per product, sorted by location and name:
 - Text starting with `=`, `+`, `-`, `@` or a tab is prefixed with an apostrophe so that spreadsheets do not run
   it as a formula.
 
+## Follow-up tasks (JSON export)
+
+A difference often needs someone to look into it: find the missing stock, check a shelf, correct a mistake. Stock
+Counter can save the differences you choose as a file, and
+[Business Checklists](https://github.com/JSP-IT/business-checklists) turns the file into tasks.
+
+1. Mark the count complete. The differences of a count that is still going on can change, so tasks are made only of a
+   completed one.
+2. In the summary, tap **Make follow-up tasks** and choose the differences, at most 200 for one file. Nothing is chosen
+   for you. With *Treat products not counted as missing* on, they are in the list too and are marked *not counted*.
+3. **Show the content of the file** shows exactly what will be saved.
+4. **Save file**, and take the file to the computer the way you take your CSV reports.
+5. In Business Checklists: **Checklists → Import tasks**. You see the tasks first, can edit their texts, and choose the
+   checklist.
+
+- **What is in the file**: the count's name and completion time, and of each chosen product the SKU (the barcode only
+  when there is no SKU), name, location, unit, and the expected and counted quantity with their difference. Costs, notes
+  and the other products are left out.
+- **No duplicates**: every difference has an id that stays the same in each export of the same count, so importing it
+  again does not make the task twice. The id has a random part made on the phone for each count, and tells nothing about
+  the phone or its user. If you reopen a count and count a product again, its task is still the same task.
+- **Format**: JSON, version 1, defined in
+  [docs/discrepancy-tasks.md](https://github.com/JSP-IT/business-checklists/blob/main/docs/discrepancy-tasks.md) of
+  Business Checklists. Example:
+  [`stock-counter-discrepancy-tasks.json`](samples/stock-counter-discrepancy-tasks.json).
+- The equipment counts of [Business Suite](#counting-equipment-from-business-suite) are not included: they go to
+  Equipment Checkout, which follows up missing items itself.
+
 ## Supported barcode formats
 
 Reading is done on the phone by [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp):
@@ -364,6 +404,8 @@ The [`samples`](samples) folder has product lists to try the app with:
   quantities and prices, with English names).
 - [`warehouse-fi-format.csv`](samples/warehouse-fi-format.csv): a warehouse export with different column names
   (`Item number`, `EAN`, `Description`, `Bin`, `Qty`) and an extra column that is ignored.
+- [`stock-counter-discrepancy-tasks.json`](samples/stock-counter-discrepancy-tasks.json): a file of two
+  [follow-up tasks](#follow-up-tasks-json-export), to try the import of Business Checklists with.
 
 The barcodes in the samples use in-store number ranges (prefixes 200–229), so they do not belong to real
 products. Print one from any barcode generator to try scanning.
@@ -417,6 +459,7 @@ app/src/main/java/fi/jspit/stockcounter/
 ├── model/       Quantity (exact, in thousandths), statuses, differences, summaries, barcode matching
 ├── csv/         CSV reading and writing, product import, discrepancy report
 ├── data/        Room database (sessions and items, equipment counts) and the repositories
+├── tasks/       The file of follow-up tasks for Business Checklists
 ├── settings/    Theme, CSV format, scanning options; language through Android's per-app language
 ├── suite/       Business Suite: OpenID Connect with PKCE, encrypted token store, Equipment Checkout API
 └── ui/          Compose screens: counts, count list and sheet, scanner, summary, settings, equipment; navigation

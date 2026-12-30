@@ -91,9 +91,9 @@ object ReportExport {
 
     private fun money(cents: Long, sep: Char) = BigDecimal.valueOf(cents, 2).toPlainString().replace('.', sep)
 
-    /** A file name for the report: "Year-end count 2026 – 2026-12-06.csv" without characters file systems refuse. */
-    fun fileName(sessionName: String, date: java.time.LocalDate): String {
+    /** A file name for an export: "Year-end count 2026 2026-12-06.csv" without characters file systems refuse. */
+    fun fileName(sessionName: String, date: java.time.LocalDate, extension: String = "csv"): String {
         val safe = sessionName.map { if (it in "\\/:*?\"<>|" || it.isISOControl()) '_' else it }.joinToString("").trim().take(60)
-        return "${safe.ifEmpty { "inventory" }} $date.csv"
+        return "${safe.ifEmpty { "inventory" }} $date.$extension"
     }
 }
