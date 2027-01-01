@@ -22,7 +22,7 @@ the app that uses the network, and it is off until you set it up.
 
 ![A count in progress: products with their counted and expected quantities and statuses](docs/screenshots/02-count-list.png)
 
-> **Status: v0.2.1.** An equipment count is only sent to the address it was counted from. Version 0.2.0 added
+> **Status: v0.3.0.** Differences of a count can be saved as tasks for Business Checklists. Version 0.2.0 added
 > counting equipment from Business Suite. **Coming from v0.1.x?** Export your counts to CSV, uninstall the
 > old app once, then install this version; see [Installation](#installation). See the [changelog](CHANGELOG.md).
 >
