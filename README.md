@@ -90,9 +90,9 @@ the app that uses the network, and it is off until you set it up.
 | --- | --- | --- |
 | ![Counts in progress and completed](docs/screenshots/01-sessions.png) | ![Count list with statuses](docs/screenshots/02-count-list.png) | ![Counting one product](docs/screenshots/03-count-sheet.png) |
 
-| Scanning | Summary | Dark theme | Finnish |
-| --- | --- | --- | --- |
-| ![Scanner with the last scanned product](docs/screenshots/04-scanner.png) | ![Summary with values and differences](docs/screenshots/05-summary.png) | ![Count list in the dark theme](docs/screenshots/06-dark.png) | ![Count list in Finnish](docs/screenshots/07-finnish.png) |
+| Scanning | Summary | Follow-up tasks | Dark theme | Finnish |
+| --- | --- | --- | --- | --- |
+| ![Scanner with the last scanned product](docs/screenshots/04-scanner.png) | ![Summary with values and differences](docs/screenshots/05-summary.png) | ![Follow-up tasks of a completed count: two differences chosen, what the file has, and the button that saves it](docs/screenshots/12-follow-up-tasks.png) | ![Count list in the dark theme](docs/screenshots/06-dark.png) | ![Count list in Finnish](docs/screenshots/07-finnish.png) |
 
 | Equipment count | Equipment count, dark | Equipment count result | Equipment count result, dark |
 | --- | --- | --- | --- |
