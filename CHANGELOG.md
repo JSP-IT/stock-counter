@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.3.0] - 2027-01-01
+
 ### Added
 
 - **Follow-up tasks** (optional): choose differences of a completed count and save them as a file that Business Checklists
@@ -100,7 +102,8 @@ versions install over it.
 - Unit, database and Compose UI tests with Robolectric; CI with lint, tests, licence check and APK builds;
   release workflow that builds, signs and publishes the APK with a checksum.
 
-[Unreleased]: https://github.com/JSP-IT/stock-counter/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/JSP-IT/stock-counter/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/JSP-IT/stock-counter/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/JSP-IT/stock-counter/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/JSP-IT/stock-counter/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/JSP-IT/stock-counter/compare/v0.1.0...v0.1.1
